@@ -1,0 +1,21 @@
+{
+  "name": "Chithrika Digital Studio",
+  "short_name": "Chithrika",
+  "description": "Life in Frames.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#172B40",
+  "theme_color": "#172B40",
+  "icons": [
+    {
+      "src": "/brand/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+out/
+# Local environment files and credentials
+.env*
+!.env.example
+*.pem
+*.key
+credentials/
+secrets/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

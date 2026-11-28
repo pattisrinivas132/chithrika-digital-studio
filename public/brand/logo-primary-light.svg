@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 100" role="img" aria-labelledby="title desc">
+  <title id="title">Chithrika Digital Studio — light version</title>
+  <desc id="desc">The Chithrika archival-frame C monogram and studio name in ivory and gold for dark backgrounds.</desc>
+  <g transform="translate(0 1)">
+    <path fill="#F5F1E9" d="M81 12H41C21 12 11 22 11 42v16c0 20 10 30 30 30h40V73H42c-11 0-15-4-15-15V42c0-11 4-15 15-15h39z"/>
+    <path fill="none" stroke="#B49A70" stroke-linecap="square" stroke-width="3" d="M45 40h20v9m0 9v8H45v-8"/>
+  </g>
+  <text x="105" y="39" fill="#F5F1E9" font-family="Georgia, 'Times New Roman', serif" font-size="35" letter-spacing="4.3">CHITHRIKA</text>
+  <text x="108" y="63" fill="#B49A70" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" letter-spacing="4.25">DIGITAL STUDIO</text>
+  <text x="108" y="87" fill="#F5F1E9" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic">Life in Frames.</text>
+</svg>

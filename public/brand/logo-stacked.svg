@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-labelledby="title desc">
+  <title id="title">Chithrika Digital Studio — stacked logo</title>
+  <desc id="desc">The archival-frame C monogram above the studio name and the tagline Life in Frames.</desc>
+  <g transform="translate(110 0)">
+    <path fill="#252522" d="M81 12H41C21 12 11 22 11 42v16c0 20 10 30 30 30h40V73H42c-11 0-15-4-15-15V42c0-11 4-15 15-15h39z"/>
+    <path fill="none" stroke="#B49A70" stroke-linecap="square" stroke-width="3" d="M45 40h20v9m0 9v8H45v-8"/>
+  </g>
+  <text x="160" y="158" fill="#252522" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="4.2" text-anchor="middle">CHITHRIKA</text>
+  <text x="160" y="186" fill="#7D6843" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" letter-spacing="4.1" text-anchor="middle">DIGITAL STUDIO</text>
+  <path fill="none" stroke="#B49A70" stroke-width="1" d="M112 207h96"/>
+  <text x="160" y="234" fill="#7D6843" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" text-anchor="middle">Life in Frames.</text>
+</svg>
