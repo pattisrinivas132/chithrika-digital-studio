@@ -33,6 +33,8 @@ export function InteractiveBentoGallery({ mediaItems, title, description, autoRo
   const [rotation, setRotation] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const orderedItems = useMemo(
@@ -50,12 +52,23 @@ export function InteractiveBentoGallery({ mediaItems, title, description, autoRo
   }, []);
 
   useEffect(() => {
-    if (!autoRotate || isPaused || prefersReducedMotion || activeIndex !== null || mediaItems.length < 2) return;
+    const gallery = galleryRef.current;
+    if (!gallery || !("IntersectionObserver" in window)) {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { rootMargin: "100px 0px" });
+    observer.observe(gallery);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!autoRotate || !isInView || isPaused || prefersReducedMotion || activeIndex !== null || mediaItems.length < 2) return;
     const timer = window.setInterval(() => {
       setRotation((current) => (current + 1) % mediaItems.length);
     }, 3000);
     return () => window.clearInterval(timer);
-  }, [activeIndex, autoRotate, isPaused, mediaItems.length, prefersReducedMotion]);
+  }, [activeIndex, autoRotate, isInView, isPaused, mediaItems.length, prefersReducedMotion]);
 
   useEffect(() => {
     if (!dialogOpen) return;
@@ -97,7 +110,7 @@ export function InteractiveBentoGallery({ mediaItems, title, description, autoRo
 
   return (
     <>
-      <div className="grid grid-flow-row-dense grid-cols-12 auto-rows-[72px] gap-3 md:auto-rows-[94px] md:gap-4 lg:auto-rows-[108px]">
+      <div ref={galleryRef} className="grid grid-flow-row-dense grid-cols-12 auto-rows-[72px] gap-3 md:auto-rows-[94px] md:gap-4 lg:auto-rows-[108px]">
         {orderedItems.map((item, index) => {
           const slotLayout = mediaItems[index].layout;
           return <motion.button

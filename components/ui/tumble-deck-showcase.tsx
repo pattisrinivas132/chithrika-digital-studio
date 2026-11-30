@@ -184,7 +184,9 @@ export default function TumbleDeckShowcase({
   React.useEffect(() => {
     const root = rootRef.current
     if (!root || n === 0) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let reduce = motionQuery.matches
+    let inViewport = false
     const s = state.current
     let target = s.pos
     let running = false
@@ -192,9 +194,15 @@ export default function TumbleDeckShowcase({
     let acc = 0
     const autoplay = autoPlay && n > 1
       ? window.setInterval(() => {
-          if (!dragged.current && !document.hidden) api.current.step(1)
+          if (inViewport && !reduce && !dragged.current && !document.hidden) api.current.step(1)
         }, autoPlay)
       : undefined
+
+    const visibilityObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => { inViewport = entry.isIntersecting }, { rootMargin: "100px 0px" })
+      : undefined
+    if (visibilityObserver) visibilityObserver.observe(root)
+    else inViewport = true
 
     const follow = () => {
       const dt = gsap.ticker.deltaRatio(60) / 60
@@ -221,6 +229,17 @@ export default function TumbleDeckShowcase({
     const settle = (bias = 0) =>
       push(bias > 0 ? Math.floor(target + 0.7) : bias < 0 ? Math.ceil(target - 0.7) : Math.round(target))
     api.current.step = (dir) => push(Math.round(target) + dir)
+
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      reduce = event.matches
+      if (reduce && running) {
+        gsap.ticker.remove(follow)
+        running = false
+        s.pos = target
+        paint()
+      }
+    }
+    motionQuery.addEventListener("change", onMotionPreferenceChange)
 
     const onWheel = (e: WheelEvent) => {
       // Leave ordinary vertical wheel input to the page. Horizontal trackpad
@@ -286,6 +305,8 @@ export default function TumbleDeckShowcase({
     return () => {
       clearTimeout(idle)
       gsap.ticker.remove(follow)
+      visibilityObserver?.disconnect()
+      motionQuery.removeEventListener("change", onMotionPreferenceChange)
       root.removeEventListener("wheel", onWheel)
       root.removeEventListener("pointerdown", onDown)
       root.removeEventListener("pointermove", onMove)

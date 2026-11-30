@@ -128,6 +128,11 @@
     animation: ambientSweep 30s ease-in-out infinite;
   }
 
+  .ambient-field--paused::before,
+  .ambient-field--paused::after {
+    animation-play-state: paused;
+  }
+
   .home-photo-card {
     overflow: hidden;
     background: var(--color-beige);

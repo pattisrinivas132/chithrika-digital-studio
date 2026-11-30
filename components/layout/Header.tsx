@@ -176,7 +176,8 @@ export function Header() {
         "top-0 z-50 h-[88px] w-full px-3 pt-3 transition-[transform,background-color] duration-300 sm:px-6",
         isHome ? "fixed" : "sticky",
         isHome && scrolled ? "bg-charcoal/90 backdrop-blur-md" : "bg-transparent",
-        navHidden && !mobileOpen ? "-translate-y-full pointer-events-none" : "translate-y-0",
+        mobileOpen && "z-[90]",
+        navHidden && !mobileOpen ? "-translate-y-full pointer-events-none" : "",
       )}
       aria-hidden={navHidden && !mobileOpen}
       inert={navHidden && !mobileOpen}
