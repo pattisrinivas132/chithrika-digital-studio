@@ -2,12 +2,12 @@
 
 /* Brand tokens. Emitted as CSS variables so base styles can reference them. */
 @theme {
-  --color-ivory: #f4f7fb;
-  --color-charcoal: #172b40;
-  --color-gold: #b8a67c;
-  --color-beige: #d9e4ef;
-  --color-bronze: #4b6782;
-  --color-ink-soft: #526477;
+  --color-ivory: #fff5eb;
+  --color-charcoal: #21161b;
+  --color-gold: #efc19a;
+  --color-beige: #ead7ca;
+  --color-bronze: #80513e;
+  --color-ink-soft: #655049;
 }
 
 /* Fonts come from next/font via CSS variables set in app/layout.tsx. */
@@ -22,11 +22,7 @@
   }
   body {
     background-color: var(--color-charcoal);
-    background-image:
-      radial-gradient(ellipse at 74% 24%, rgb(96 127 156 / 16%), transparent 38%),
-      radial-gradient(ellipse at 12% 88%, rgb(32 60 86 / 42%), transparent 45%),
-      repeating-linear-gradient(128deg, transparent 0 78px, rgb(244 247 251 / 3%) 79px, transparent 80px 148px);
-    background-attachment: fixed;
+    background-image: radial-gradient(ellipse at 84% 0%, #492631 0%, transparent 38rem);
     color: var(--color-ivory);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -64,16 +60,15 @@
 
   .ambient-field--hero::before {
     background:
-      radial-gradient(ellipse at 17% 30%, rgb(96 127 156 / 20%), transparent 38%),
-      radial-gradient(ellipse at 68% 86%, rgb(217 228 239 / 64%), transparent 42%),
-      radial-gradient(ellipse at 88% 13%, rgb(184 166 124 / 14%), transparent 32%);
-    filter: blur(22px);
+      radial-gradient(ellipse at 17% 30%, rgb(145 67 66 / 20%), transparent 38%),
+      radial-gradient(ellipse at 68% 86%, rgb(227 181 147 / 64%), transparent 42%),
+      radial-gradient(ellipse at 88% 13%, rgb(209 147 111 / 14%), transparent 32%);
     animation: ambientBreath 20s ease-in-out infinite alternate;
   }
 
   .ambient-field--hero::after {
     inset: 0;
-    background-image: radial-gradient(rgb(96 127 156 / 22%) 0.8px, transparent 1px);
+    background-image: radial-gradient(rgb(145 67 66 / 22%) 0.8px, transparent 1px);
     background-size: 25px 25px;
     mask-image: linear-gradient(115deg, #000 0%, transparent 52%);
     opacity: 0.22;
@@ -82,31 +77,30 @@
 
   .ambient-field--wedding::before {
     background:
-      radial-gradient(ellipse at 74% 24%, rgb(184 166 124 / 18%), transparent 34%),
-      radial-gradient(ellipse at 10% 92%, rgb(76 112 147 / 32%), transparent 42%),
-      linear-gradient(125deg, #203c56 0%, #172b40 60%, #1c3147 100%);
-    filter: blur(34px);
+      radial-gradient(ellipse at 74% 24%, rgb(209 147 111 / 18%), transparent 34%),
+      radial-gradient(ellipse at 10% 92%, rgb(135 61 74 / 32%), transparent 42%),
+      linear-gradient(125deg, #3b212a 0%, #21161b 60%, #30202a 100%);
     animation: ambientBreath 24s ease-in-out infinite alternate-reverse;
   }
 
   .ambient-field--wedding::after {
-    background: repeating-linear-gradient(122deg, transparent 0 70px, rgb(244 247 251 / 4%) 71px, transparent 72px 138px);
+    background: repeating-linear-gradient(122deg, transparent 0 70px, rgb(255 245 235 / 4%) 71px, transparent 72px 138px);
     opacity: 0.55;
     animation: ambientLines 48s linear infinite;
   }
 
   .ambient-field--stories::before {
     background:
-      radial-gradient(ellipse at 22% 70%, rgb(96 127 156 / 15%), transparent 35%),
-      radial-gradient(ellipse at 90% 16%, rgb(217 228 239 / 66%), transparent 38%),
-      radial-gradient(ellipse at 5% 4%, rgb(184 166 124 / 11%), transparent 28%);
+      radial-gradient(ellipse at 22% 70%, rgb(145 67 66 / 15%), transparent 35%),
+      radial-gradient(ellipse at 90% 16%, rgb(227 181 147 / 66%), transparent 38%),
+      radial-gradient(ellipse at 5% 4%, rgb(209 147 111 / 11%), transparent 28%);
     filter: blur(30px);
     animation: ambientBreath 25s ease-in-out infinite alternate;
   }
 
   .ambient-field--stories::after {
     inset: 0;
-    background-image: radial-gradient(rgb(96 127 156 / 16%) 0.7px, transparent 1px);
+    background-image: radial-gradient(rgb(145 67 66 / 16%) 0.7px, transparent 1px);
     background-size: 31px 31px;
     mask-image: linear-gradient(90deg, #000 0%, transparent 22%, transparent 76%, #000 100%);
     opacity: 0.24;
@@ -115,16 +109,15 @@
 
   .ambient-field--atelier::before {
     background:
-      radial-gradient(ellipse at 82% 56%, rgb(184 166 124 / 18%), transparent 34%),
-      radial-gradient(ellipse at 20% 7%, rgb(96 127 156 / 30%), transparent 38%),
-      linear-gradient(135deg, #203c56 0%, #172b40 72%);
-    filter: blur(28px);
+      radial-gradient(ellipse at 82% 56%, rgb(209 147 111 / 18%), transparent 34%),
+      radial-gradient(ellipse at 20% 7%, rgb(145 67 66 / 30%), transparent 38%),
+      linear-gradient(135deg, #3b212a 0%, #21161b 72%);
     animation: ambientBreath 22s ease-in-out infinite alternate-reverse;
   }
 
   .ambient-field--atelier::after {
     inset: -55% -28%;
-    background: linear-gradient(110deg, transparent 43%, rgb(244 247 251 / 5%) 50%, transparent 57%);
+    background: linear-gradient(110deg, transparent 43%, rgb(255 245 235 / 5%) 50%, transparent 57%);
     animation: ambientSweep 30s ease-in-out infinite;
   }
 
@@ -142,7 +135,6 @@
   .home-photo-card img {
     transform: scale(1) translate(0, 0);
     transition: transform 900ms cubic-bezier(0.2, 0.7, 0.25, 1), filter 500ms ease;
-    will-change: transform;
   }
 
   .group:hover .home-photo-card img,
@@ -157,8 +149,8 @@
   }
 
   @keyframes ambientDots {
-    from { background-position: 0 0; }
-    to { background-position: 62px 46px; }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(62px, 46px, 0); }
   }
 
   @keyframes ambientLines {
@@ -180,8 +172,8 @@
     place-items: center;
     overflow: hidden;
     background:
-      radial-gradient(ellipse at 50% 42%, rgb(32 60 86 / 72%), transparent 42%),
-      #172b40;
+      radial-gradient(ellipse at 50% 42%, rgb(94 42 55 / 72%), transparent 42%),
+      #21161b;
     color: #f5f1e9;
   }
 
@@ -214,7 +206,7 @@
   .brand-loader__monogram-shape {
     fill: #f5f1e9;
     fill-opacity: 0;
-    stroke: #b49a70;
+    stroke: #ce936b;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     stroke-linejoin: miter;
@@ -250,7 +242,7 @@
 
   .brand-loader__descriptor {
     margin: 0.65rem 0 0;
-    color: #b49a70;
+    color: #ce936b;
     font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.38em;
@@ -282,7 +274,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 28%;
-    background: #b49a70;
+    background: #ce936b;
     animation: brandIndeterminate 1.35s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
 
@@ -300,7 +292,7 @@
   @keyframes brandFrameDraw {
     from { stroke-dashoffset: 1; }
     75% { stroke: #f5f1e9; }
-    to { stroke: #b49a70; stroke-dashoffset: 0; }
+    to { stroke: #ce936b; stroke-dashoffset: 0; }
   }
 
   @keyframes brandTextReveal {
@@ -339,7 +331,7 @@
     }
 
     .brand-loader__frame {
-      stroke: #b49a70;
+      stroke: #ce936b;
       stroke-dashoffset: 0;
     }
 
@@ -354,13 +346,13 @@
 }
 
 main > section:not([data-surface="dark"]) {
-  border-color: rgb(244 247 251 / 20%);
+  border-color: rgb(255 245 235 / 20%);
   background-color: transparent;
   color: var(--color-ivory);
 }
 
 [data-surface="dark"] {
-  border-color: rgb(244 247 251 / 20%);
+  border-color: rgb(255 245 235 / 20%);
   background-color: transparent;
 }
 
@@ -375,7 +367,7 @@ main > section:not([data-surface="dark"]) .text-bronze {
 
 main > section:not([data-surface="dark"]) [class*="border-charcoal"],
 main > section:not([data-surface="dark"]) [class*="divide-charcoal"] > :not(:first-child) {
-  border-color: rgb(244 247 251 / 20%);
+  border-color: rgb(255 245 235 / 20%);
 }
 
 main > section[data-surface="light"] a[class~="bg-charcoal"] {
@@ -389,7 +381,7 @@ main > section[data-surface="light"] a[class~="bg-charcoal"]:hover {
 }
 
 main > section[data-surface="light"] a[class~="border-charcoal"] {
-  border-color: rgb(244 247 251 / 60%);
+  border-color: rgb(255 245 235 / 60%);
   color: var(--color-ivory);
 }
 
@@ -422,4 +414,143 @@ main > section:not([data-surface="dark"]) [class~="hover:text-bronze"]:hover {
     transform: none !important;
     will-change: auto;
   }
+}
+
+/* Metallic details sit around the photographs, never over the frames. */
+#main {
+  --studio-edge: color-mix(in srgb, var(--color-gold) 44%, transparent);
+  --studio-metal: linear-gradient(105deg, #b27459, #f5d6a9 45%, #a56456 82%, #dda987);
+  --studio-paper: #f6e9dc;
+}
+
+body > header > div {
+  border-color: #d2a17e62;
+  background-color: #2b1a23;
+  box-shadow: 0 10px 30px #180e1847;
+  backdrop-filter: none;
+}
+
+body > header:has(nav[aria-label="Primary"]) {
+  backdrop-filter: none;
+}
+
+#main h1,
+#main h2 {
+  letter-spacing: -.035em;
+}
+
+#main h1 .text-gold,
+#main h2 .text-gold {
+  color: #f0c69e;
+}
+
+#main > section:has(video[poster]) {
+  background:
+    radial-gradient(ellipse at 84% 38%, #62323d 0%, transparent 49%),
+    linear-gradient(130deg, #21161b 24%, #3a222c 100%);
+}
+
+#main section:has(video[poster]) [class*="aspect-"]:has(> video) {
+  border-color: var(--studio-edge);
+  border-radius: 1rem;
+  box-shadow: 0 20px 65px #180e19a0, 0 0 0 5px #d2a17e17;
+}
+
+#main section:has(video[poster]) video + div {
+  border-color: #f3d3ac69;
+  border-radius: .65rem;
+}
+
+#main section:has(.home-photo-card) {
+  background: var(--studio-paper);
+  color: #2c2022;
+  border-block: 1px solid #dabaa4;
+}
+
+#main section:has(.home-photo-card) .ambient-field {
+  opacity: .18;
+}
+
+#main section:has(.home-photo-card) :is(.text-charcoal, .text-ink-soft) {
+  color: #473238;
+}
+
+#main section:has(.home-photo-card) .text-bronze {
+  color: #80513e;
+}
+
+#main section:has(.home-photo-card) [class*="border-charcoal"] {
+  border-color: #b18b756b;
+}
+
+#main .home-photo-card {
+  border-radius: .65rem;
+  box-shadow: 0 12px 28px #42242824;
+}
+
+#main :is(section, footer) a[class~="bg-ivory"]:not([class~="hover:bg-ivory"]),
+body > header nav a[class~="bg-ivory"] {
+  background: linear-gradient(115deg, #f8deba, #e8b18c);
+  color: #2b1a20;
+  border-radius: .45rem;
+  box-shadow: inset 0 1px #fff4e0bb;
+}
+
+#main section a[class~="bg-ivory"]:hover,
+body > header nav a[class~="bg-ivory"]:hover {
+  background: #fff0d9;
+}
+
+#main section:has(.ambient-field--wedding),
+#main section:has(.ambient-field--atelier) {
+  border-top: 1px solid var(--studio-edge);
+}
+
+#main section:has(.ambient-field--wedding) > div:not(.ambient-field) > div[class*="border-t"],
+#main section:has(.ambient-field--atelier) > div:not(.ambient-field) > div[class*="border-t"] {
+  border-image: var(--studio-metal) 1;
+}
+
+#main [class~="bg-[#142538]"] { background-color: #36242e; }
+#main [class~="bg-[#172b40]"] { background-color: #21161b; }
+
+#main [role="dialog"] {
+  backdrop-filter: none;
+}
+
+body > footer {
+  background: #21161b;
+  border-top: 1px solid #d2a17e62;
+}
+
+/* Keep the branded animation during actual route waits without a blocking overlay. */
+.brand-loader {
+  inset: auto 1rem 5.25rem auto !important;
+  pointer-events: none;
+  border: 1px solid #d2a17e80;
+  border-radius: .8rem;
+  background: #2d1e26 !important;
+  box-shadow: 0 14px 35px #120a1450;
+  animation: studio-loader-enter 160ms ease 180ms both;
+}
+
+.brand-loader .brand-loader__composition {
+  width: 12rem !important;
+  padding: .7rem .8rem .85rem !important;
+}
+
+.brand-loader .brand-loader__monogram { width: 2rem !important; }
+.brand-loader .brand-loader__name { font-size: 1.3rem; }
+.brand-loader .brand-loader__wordmark { margin-top: .25rem !important; }
+.brand-loader .brand-loader__track { margin-top: .6rem !important; }
+
+@keyframes studio-loader-enter {
+  from { opacity: 0; transform: translateY(.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  #main > section:has(video[poster]) > div { min-height: auto; padding-top: 6.4rem; }
+  #main section:has(video[poster]) [class*="aspect-"]:has(> video) { box-shadow: 0 12px 32px #180e1970; }
+  .ambient-field--atelier::after { inset: -15%; }
 }
