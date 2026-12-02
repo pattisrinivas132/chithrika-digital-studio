@@ -23,7 +23,7 @@ export function Hero() {
             Weddings, families and milestones, captured with care.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-8 lg:justify-start">
-            <ButtonLink href="/#photography-services" variant="solid-light">
+            <ButtonLink href="/services" variant="solid-light">
               Explore services
             </ButtonLink>
             <Link

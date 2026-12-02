@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/layout/Wordmark";
 import { Container } from "@/components/ui/Container";
-import { mainLinks, serviceLinks } from "@/data/navigation";
+import { mainLinks } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
 import { isSafeWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -52,11 +52,7 @@ export function Footer() {
           <nav aria-label="Footer services" className="min-w-0 xl:col-span-2">
             <h2 className={headingClass}>Services</h2>
             <ul className="mt-4">
-              {serviceLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={linkClass}>{l.label}</Link>
-                </li>
-              ))}
+              <li><Link href={mainLinks.services.href} className={linkClass}>Explore services</Link></li>
             </ul>
           </nav>
 

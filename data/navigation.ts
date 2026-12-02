@@ -26,6 +26,7 @@ export const serviceLinks: NavLink[] = [...photographyServiceLinks, studioServic
 
 export const mainLinks = {
   home: { label: "Home", href: "/" } as NavLink,
+  services: { label: "Services", href: "/services" } as NavLink,
   about: { label: "About", href: "/about" } as NavLink,
   contact: { label: "Contact", href: "/contact" } as NavLink,
   imageCredits: { label: "Image Credits", href: "/image-credits" } as NavLink,
@@ -36,6 +37,7 @@ export const bookingCta: NavLink = { label: "Book a Session", href: "/contact" }
 /** Only real, implemented routes belong here. */
 export const sitemapRoutes: string[] = [
   "/",
+  mainLinks.services.href,
   "/weddings",
   "/pre-wedding",
   "/engagement",

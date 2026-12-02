@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/layout/Wordmark";
-import { bookingCta, mainLinks, photoGalleryLink, serviceLinks } from "@/data/navigation";
+import { bookingCta, mainLinks, serviceLinks } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 const linkBase = "relative inline-flex min-h-11 items-center text-[0.8rem] font-semibold uppercase tracking-[0.16em] transition-colors";
@@ -12,42 +12,20 @@ const linkBase = "relative inline-flex min-h-11 items-center text-[0.8rem] font-
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const isHome = pathname === "/";
   const navigationText = "text-ivory";
-  const servicesRef = useRef<HTMLDivElement>(null);
-  const servicesButtonRef = useRef<HTMLButtonElement>(null);
-  const servicesHoverTimerRef = useRef<number | null>(null);
-  const servicesPointerTypeRef = useRef<string | null>(null);
-  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLDialogElement>(null);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-  const servicesActive = serviceLinks.some((l) => isActive(l.href));
+  const servicesActive = isActive(mainLinks.services.href) || serviceLinks.some(link => isActive(link.href));
 
   const closeAll = useCallback(() => {
     if (mobileNavRef.current?.open) mobileNavRef.current.close();
     setMobileOpen(false);
-    setServicesOpen(false);
   }, []);
-
-  const cancelServicesHoverClose = useCallback(() => {
-    if (servicesHoverTimerRef.current !== null) {
-      window.clearTimeout(servicesHoverTimerRef.current);
-      servicesHoverTimerRef.current = null;
-    }
-  }, []);
-
-  const scheduleServicesHoverClose = useCallback(() => {
-    cancelServicesHoverClose();
-    servicesHoverTimerRef.current = window.setTimeout(() => {
-      if (!servicesRef.current?.contains(document.activeElement)) setServicesOpen(false);
-      servicesHoverTimerRef.current = null;
-    }, 160);
-  }, [cancelServicesHoverClose]);
 
   useEffect(() => {
     let previousY = window.scrollY;
@@ -104,36 +82,12 @@ export function Header() {
       closeAll();
       if (desktopQuery.matches && mobileOpen) {
         document.querySelector<HTMLElement>('nav[aria-label="Primary"] a[href]')?.focus();
-      } else if (!desktopQuery.matches && servicesOpen) {
-        mobileMenuButtonRef.current?.focus();
+
       }
     };
     desktopQuery.addEventListener("change", onBreakpointChange);
     return () => desktopQuery.removeEventListener("change", onBreakpointChange);
-  }, [closeAll, mobileOpen, servicesOpen]);
-
-  useEffect(() => () => cancelServicesHoverClose(), [cancelServicesHoverClose]);
-
-  useEffect(() => {
-    if (!servicesOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      servicesButtonRef.current?.focus();
-      setServicesOpen(false);
-    };
-    const onPointer = (e: PointerEvent) => {
-      if (servicesOpen && servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
-        cancelServicesHoverClose();
-        setServicesOpen(false);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-    };
-  }, [servicesOpen, cancelServicesHoverClose]);
+  }, [closeAll, mobileOpen]);
 
   useEffect(() => {
     const dialog = mobileNavRef.current;
@@ -185,77 +139,13 @@ export function Header() {
             {mainLinks.home.label}
           </Link>
 
-          <div
-            ref={servicesRef}
-            className="relative"
-            onPointerEnter={(event) => {
-              if (event.pointerType !== "mouse") return;
-              servicesPointerTypeRef.current = "mouse";
-              cancelServicesHoverClose();
-              setServicesOpen(true);
-            }}
-            onPointerLeave={(event) => {
-              if (event.pointerType === "mouse") scheduleServicesHoverClose();
-            }}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                cancelServicesHoverClose();
-                setServicesOpen(false);
-              }
-            }}
+          <Link
+            href={mainLinks.services.href}
+            aria-current={isActive(mainLinks.services.href) ? "page" : servicesActive ? "location" : undefined}
+            className={cn(linkBase, activeUnderline(servicesActive), navigationText)}
           >
-            <button
-              ref={servicesButtonRef}
-              type="button"
-              aria-expanded={servicesOpen}
-              aria-controls="services-menu"
-              onPointerDown={(event) => {
-                servicesPointerTypeRef.current = event.pointerType;
-              }}
-              onClick={(event) => {
-                if (event.detail === 0 || servicesPointerTypeRef.current === "touch") {
-                  setServicesOpen((open) => !open);
-                } else {
-                  setServicesOpen(true);
-                }
-                servicesPointerTypeRef.current = null;
-              }}
-              className={cn(linkBase, activeUnderline(servicesActive), "gap-2", navigationText)}
-            >
-              Services
-              <span aria-hidden className={cn("text-xs transition-transform", servicesOpen && "rotate-180")}>
-                ▾
-              </span>
-            </button>
-            {servicesOpen && (
-              <ul
-                id="services-menu"
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== "mouse") return;
-                  cancelServicesHoverClose();
-                  setServicesOpen(true);
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse") scheduleServicesHoverClose();
-                }}
-                className="absolute left-1/2 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] w-72 -translate-x-1/2 overflow-y-auto rounded-2xl border border-charcoal/15 bg-ivory py-2 shadow-[0_18px_40px_-24px_rgba(23,43,64,0.45)]"
-              >
-                {serviceLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={closeAll}
-                      aria-current={isActive(link.href) ? "page" : undefined}
-                      className="block px-5 py-3 transition-colors hover:bg-beige/60"
-                    >
-                      <span className="block font-display text-xl text-charcoal">{link.label}</span>
-                      <span className="block text-xs text-ink-soft">{link.description}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+            {mainLinks.services.label}
+          </Link>
 
           {[mainLinks.about, mainLinks.contact].map((link) => (
             <Link
@@ -279,7 +169,6 @@ export function Header() {
         </nav>
 
         <button
-          ref={mobileMenuButtonRef}
           type="button"
           className="mobile-menu-trigger lg:hidden"
           aria-label="Open navigation menu"
@@ -313,36 +202,15 @@ export function Header() {
             </div>
             <nav className="mobile-navigation-content" aria-label="Mobile">
               <ul className="mobile-navigation-primary">
-                {[mainLinks.home, mainLinks.about, mainLinks.contact].map(link => (
+                {[mainLinks.home, mainLinks.services, mainLinks.about, mainLinks.contact].map(link => (
                   <li key={link.href}>
-                    <Link href={link.href} onClick={closeAll} aria-current={isActive(link.href) ? "page" : undefined}>
+                    <Link href={link.href} onClick={closeAll} aria-current={isActive(link.href) ? "page" : link === mainLinks.services && servicesActive ? "location" : undefined}>
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
 
-              <section className="mobile-navigation-services" aria-labelledby="mobile-services-label">
-                <h2 id="mobile-services-label">Services</h2>
-                <Link
-                  className="mobile-navigation-gallery"
-                  href={photoGalleryLink.href}
-                  onClick={closeAll}
-                  aria-current={isActive(photoGalleryLink.href) ? "page" : undefined}
-                >
-                  <span className="mobile-gallery-icon" aria-hidden="true"><span /></span>
-                  <span><strong>{photoGalleryLink.label}</strong><small>{photoGalleryLink.description}</small></span>
-                </Link>
-                <ul className="mobile-navigation-grid">
-                  {serviceLinks.filter(link => link.href !== photoGalleryLink.href).map(link => (
-                    <li key={link.href}>
-                      <Link href={link.href} onClick={closeAll} aria-current={isActive(link.href) ? "page" : undefined}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
             </nav>
             <div className="mobile-navigation-booking">
               <Link href={bookingCta.href} onClick={closeAll}>{bookingCta.label}</Link>
