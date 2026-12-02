@@ -1,33 +1,35 @@
-import Link from "next/link";
+import { PhotoGallery } from "@/components/gallery/PhotoGallery";
 import { Container } from "@/components/ui/Container";
-import { photoGalleryLink, serviceLinks } from "@/data/navigation";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { galleryPhotos } from "@/data/gallery-photos";
+import { mainLinks } from "@/data/navigation";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Photography & Studio Services",
-  description: "Explore wedding photography, portraits, celebrations, prints, albums and more at Chithrika Digital Studio.",
-  path: "/services",
+  title: "Photo Gallery",
+  description:
+    "Explore wedding, pre-wedding, engagement, event, family and portrait photography from Chithrika Digital Studio.",
+  path: mainLinks.services.href,
 });
 
-export default function ServicesPage() {
+export default function PhotoGalleryPage() {
   return (
-    <section data-surface="dark" className="bg-charcoal py-14 text-ivory sm:py-20">
+    <div data-surface="dark" className="bg-charcoal text-ivory">
+      <section className="pb-14 pt-16 sm:pb-20 sm:pt-24">
+        <Container>
+          <Eyebrow tone="dark">Photography services</Eyebrow>
+          <h1 className="mt-6 max-w-5xl font-display text-[clamp(3.2rem,10vw,8rem)] font-light leading-[0.9]">
+            Photo Gallery
+          </h1>
+          <p className="mt-7 max-w-2xl text-sm leading-relaxed text-beige sm:text-base">
+            Browse our photography by service, from weddings and family milestones to portraits and studio work.
+          </p>
+        </Container>
+      </section>
+
       <Container>
-        <h1 className="font-display text-6xl leading-none sm:text-8xl">Services</h1>
-        <ul className="mt-8 grid gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
-          {serviceLinks.map(link => (
-            <li key={link.href} className={link === photoGalleryLink ? "min-[420px]:col-span-2 lg:col-span-4" : ""}>
-              <Link
-                href={link.href}
-                className="block h-full rounded-xl border border-gold/35 bg-ivory/5 p-4 transition-colors hover:border-gold hover:bg-ivory/10 sm:p-5"
-              >
-                <h2 className="font-display text-3xl leading-tight text-ivory">{link.label}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-beige">{link.description}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <PhotoGallery items={galleryPhotos} />
       </Container>
-    </section>
+    </div>
   );
 }

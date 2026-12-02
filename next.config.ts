@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/portfolio", destination: "/services/photo-gallery", permanent: true }];
+    return [
+      { source: "/portfolio", destination: "/services", permanent: true },
+      { source: "/services/photo-gallery", destination: "/services", permanent: true },
+    ];
   },
   turbopack: {
     root: process.cwd(),
