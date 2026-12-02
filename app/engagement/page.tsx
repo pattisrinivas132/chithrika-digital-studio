@@ -16,23 +16,23 @@ export const metadata = createMetadata({
 export default function EngagementPage() {
   return (
     <>
-      <section data-surface="dark" className="overflow-hidden bg-charcoal py-16 text-ivory sm:py-24">
+      <section data-surface="light" className="overflow-hidden bg-ivory py-16 text-charcoal sm:py-24">
         <Container className="grid items-center gap-10 md:grid-cols-12 md:gap-14">
           <Reveal aboveFold className="md:col-span-6 md:col-start-2">
-            <Eyebrow tone="dark">Engagement portraits · Wanaparthy</Eyebrow>
+            <Eyebrow tone="light">Engagement portraits · Wanaparthy</Eyebrow>
             <h1 className="mt-7 font-display text-[clamp(3.6rem,8vw,7.5rem)] font-light leading-[0.9]">
-              Before forever, <span className="text-gold">just us.</span>
+              Before forever, <span className="text-bronze">just us.</span>
             </h1>
-            <p className="mt-8 max-w-lg text-base leading-relaxed text-beige sm:text-lg">
+            <p className="mt-8 max-w-lg text-base leading-relaxed text-ink-soft sm:text-lg">
               A portrait session for this particular season: the excitement, the ease between you and the small details you will want to remember.
               Choose traditional dress, contemporary styling or a little of both.
             </p>
-            <a className="mt-8 inline-flex border-b border-ivory/50 pb-3 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-gold hover:text-gold" href="#session">
+            <a className="mt-8 inline-flex border-b border-charcoal/50 pb-3 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-gold hover:text-bronze" href="#session">
               Plan an engagement session <span aria-hidden className="ml-8 text-base">↘</span>
             </a>
           </Reveal>
           <Reveal aboveFold delay={0.12} className="md:col-span-4 md:col-start-9">
-            <ImageSlot alt="An engaged couple smiling together beneath a colorful floral canopy" label="Engagement hero · couple portrait" tone="dark" priority sizes="(min-width: 768px) 34vw, 100vw" className="aspect-[4/5] w-full" />
+            <ImageSlot alt="An engaged couple smiling together beneath a colorful floral canopy" label="Engagement hero · couple portrait" priority sizes="(min-width: 768px) 34vw, 100vw" className="aspect-[4/5] w-full" />
           </Reveal>
         </Container>
       </section>

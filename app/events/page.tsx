@@ -17,16 +17,16 @@ export const metadata = createMetadata({
 export default function EventsPage() {
   return (
     <>
-      <section data-surface="dark" className="border-b border-ivory/20 bg-charcoal pt-16 text-ivory sm:pt-24">
+      <section data-surface="light" className="border-b border-charcoal/20 bg-ivory pt-16 text-charcoal sm:pt-24">
         <Container>
           <Reveal aboveFold className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
-              <Eyebrow tone="dark">South Indian ceremonies · Portraits</Eyebrow>
+              <Eyebrow tone="light">South Indian ceremonies · Portraits</Eyebrow>
               <h1 className="mt-6 font-display text-[clamp(3.2rem,9.5vw,8.5rem)] font-light leading-[0.9]">
-                A day in silk, <span className="text-gold">remembered.</span>
+                A day in silk, <span className="text-bronze">remembered.</span>
               </h1>
             </div>
-            <p className="max-w-sm text-base leading-relaxed text-beige md:col-span-4">
+            <p className="max-w-sm text-base leading-relaxed text-ink-soft md:col-span-4">
               Half-saree ceremonies, milestones and family celebrations photographed with attention to the person and traditions at their heart.
             </p>
           </Reveal>
@@ -34,7 +34,6 @@ export default function EventsPage() {
             <ImageSlot
               alt="A wide documentary frame of a family celebration in progress"
               label="Events hero · celebration portrait"
-              tone="dark"
               priority
               sizes="100vw"
               className="aspect-[4/3] w-full sm:aspect-[21/9]"
@@ -51,7 +50,7 @@ export default function EventsPage() {
       />
 
       <EnquiryBand
-        tone="dark"
+        tone="ivory"
         service="events"
         heading="Planning a celebration?"
         body="Tell us the occasion, the date and the place. We'll confirm availability and what the day needs."

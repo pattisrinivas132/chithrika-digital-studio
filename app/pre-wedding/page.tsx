@@ -17,14 +17,14 @@ export const metadata = createMetadata({
 export default function PreWeddingPage() {
   return (
     <>
-      <section data-surface="dark" className="overflow-hidden bg-charcoal pb-24 pt-14 text-ivory sm:pt-20">
+      <section data-surface="light" className="overflow-hidden bg-ivory pb-24 pt-14 text-charcoal sm:pt-20">
         <Container className="relative grid gap-10 md:grid-cols-12">
           <Reveal aboveFold className="relative z-10 md:col-span-7 md:pt-20">
-            <Eyebrow tone="dark">Pre-wedding photography</Eyebrow>
+            <Eyebrow tone="light">Pre-wedding photography</Eyebrow>
             <h1 className="mt-6 font-display text-[clamp(3.4rem,9vw,8rem)] font-light leading-[0.92]">
-              Before the day, <span className="text-gold">there is this.</span>
+              Before the day, <span className="text-bronze">there is this.</span>
             </h1>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-beige">
+            <p className="mt-8 max-w-md text-base leading-relaxed text-ink-soft">
               A quiet chapter just for the two of you. Unhurried, natural and made in the light you love.
             </p>
           </Reveal>
@@ -32,7 +32,6 @@ export default function PreWeddingPage() {
             <ImageSlot
               alt="A romantic portrait of a couple in warm natural light, framed against soft foliage"
               label="Pre-wedding hero · selected portrait"
-              tone="dark"
               priority
               sizes="(min-width: 768px) 40vw, 100vw"
               className="aspect-[4/5] w-full"

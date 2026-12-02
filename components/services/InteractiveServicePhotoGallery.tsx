@@ -53,8 +53,8 @@ export function InteractiveServicePhotoGallery({ photos }: { photos: ServicePhot
                   </p>
                 </div>
               </button>
-              <figcaption className="mt-3 flex items-baseline gap-3 border-t border-ivory/20 pt-2 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-beige sm:text-xs">
-                <span className="shrink-0 text-gold">{sequence}</span>
+              <figcaption className="mt-3 flex items-baseline gap-3 border-t border-charcoal/15 pt-2 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-charcoal sm:text-xs">
+                <span className="shrink-0 text-bronze">{sequence}</span>
                 <span>{photo.label}</span>
               </figcaption>
             </figure>

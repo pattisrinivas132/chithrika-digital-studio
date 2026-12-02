@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   images: {
     loader: "custom",
     loaderFile: "./cloudinary-loader.ts",
-    qualities: [75],
+    qualities: [65, 75],
     remotePatterns: [
       {
         protocol: "https",
