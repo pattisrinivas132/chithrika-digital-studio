@@ -19,7 +19,7 @@ export default function PreWeddingPage() {
     <>
       <section data-surface="dark" className="overflow-hidden bg-charcoal pb-24 pt-14 text-ivory sm:pt-20">
         <Container className="relative grid gap-10 md:grid-cols-12">
-          <Reveal className="relative z-10 md:col-span-7 md:pt-20">
+          <Reveal aboveFold className="relative z-10 md:col-span-7 md:pt-20">
             <Eyebrow tone="dark">Pre-wedding photography</Eyebrow>
             <h1 className="mt-6 font-display text-[clamp(3.4rem,9vw,8rem)] font-light leading-[0.92]">
               Before the day, <span className="text-gold">there is this.</span>
@@ -28,7 +28,7 @@ export default function PreWeddingPage() {
               A quiet chapter just for the two of you. Unhurried, natural and made in the light you love.
             </p>
           </Reveal>
-          <Reveal delay={0.15} className="md:col-span-5">
+          <Reveal aboveFold delay={0.15} className="md:col-span-5">
             <ImageSlot
               alt="A romantic portrait of a couple in warm natural light, framed against soft foliage"
               label="Pre-wedding hero · selected portrait"

@@ -203,7 +203,7 @@ function Sheet({ spread }: { spread: JournalSpread }) {
   return (
     <div className="jsc-sheet" style={{ background: spread.paper }}>
       {spread.image ? (
-        <img className="jsc-bg" src={cloudinaryImageUrl(spread.image, 1600)} alt="" draggable={false} decoding="async" style={{ maxWidth: "none", objectPosition: spread.imagePosition }} />
+        <img className="jsc-bg" src={cloudinaryImageUrl(spread.image, 1600)} alt="" loading="lazy" draggable={false} decoding="async" style={{ maxWidth: "none", objectPosition: spread.imagePosition }} />
       ) : null}
       {spread.prints?.map((p, k) => (
         <figure
@@ -212,7 +212,7 @@ function Sheet({ spread }: { spread: JournalSpread }) {
           data-tape={p.tape ? "" : undefined}
           style={{ left: p.x + "%", top: p.y + "%", width: p.w + "%", transform: "rotate(" + (p.rotate ?? 0) + "deg)" }}
         >
-          <img src={cloudinaryImageUrl(p.src, 1200)} alt="" draggable={false} decoding="async" style={{ maxWidth: "none" }} />
+          <img src={cloudinaryImageUrl(p.src, 1200)} alt="" loading="lazy" draggable={false} decoding="async" style={{ maxWidth: "none" }} />
           {p.caption ? <figcaption>{p.caption}</figcaption> : null}
         </figure>
       ))}

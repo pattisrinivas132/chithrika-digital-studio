@@ -18,13 +18,13 @@ export default function MaternityFamilyPage() {
     <>
       <section data-surface="dark" className="bg-charcoal pt-14 text-ivory sm:pt-20">
         <Container className="grid gap-8 pb-14 md:grid-cols-12 md:items-end md:pb-20">
-          <Reveal className="md:col-span-7">
+          <Reveal aboveFold className="md:col-span-7">
             <Eyebrow tone="dark">Maternity · Family · Portraits</Eyebrow>
             <h1 className="mt-6 max-w-4xl font-display text-[clamp(3.2rem,8vw,7rem)] font-light leading-[0.94]">
               A season of <span className="text-gold">becoming.</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.1} className="md:col-span-4 md:col-start-9">
+          <Reveal aboveFold delay={0.1} className="md:col-span-4 md:col-start-9">
             <p className="max-w-md text-base leading-relaxed text-beige">
               Maternity and family portraits with gentle direction, natural light and room to be together.
             </p>

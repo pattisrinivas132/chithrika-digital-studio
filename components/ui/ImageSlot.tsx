@@ -36,7 +36,7 @@ export function ImageSlot({ alt, label, className, src, priority, sizes = "100vw
         alt={src || weddingImage || serviceImage ? alt : editorialImage?.description ?? alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         unoptimized={Boolean(serviceImage?.src.startsWith("https://i.pinimg.com/") || weddingImage?.src.startsWith("https://i.pinimg.com/"))}
         className={cn(
           "object-cover saturate-[0.92]",

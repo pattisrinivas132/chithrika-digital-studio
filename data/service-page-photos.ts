@@ -46,12 +46,13 @@ function pin(
   hash: string,
   alt: string,
   objectPosition = "50% 42%",
+  variant: "originals" | "1200x" = "originals",
 ): ServicePhoto {
   const account = sources[source];
   return {
     id: `${source}-${hash}`,
     label,
-    src: `https://i.pinimg.com/originals/${hash.slice(0, 2)}/${hash.slice(2, 4)}/${hash.slice(4, 6)}/${hash}.jpg`,
+    src: `https://i.pinimg.com/${variant}/${hash.slice(0, 2)}/${hash.slice(2, 4)}/${hash.slice(4, 6)}/${hash}.jpg`,
     alt,
     objectPosition,
     photographer: account.name,
@@ -78,7 +79,7 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
     ],
   },
   baby: {
-    hero: pin("suresh", "Baby hero · family portrait", "a6de51eb7d3ccc5fc65633cae386bd15", "Parents holding their baby close during an outdoor family session", "50% 48%"),
+    hero: pin("suresh", "Baby hero · family portrait", "a6de51eb7d3ccc5fc65633cae386bd15", "Parents holding their baby close during an outdoor family session", "50% 48%", "1200x"),
     album: [
       pin("suresh", "Baby · held close", "0e0094d254ed1bef94bc4ae1e2509e44", "A father holding his baby close as the family shares a quiet moment", "50% 42%"),
       pin("suresh", "Milestone · family play", "b8f33abcd80493856a1760416ea296b7", "Parents playing with their child in a relaxed outdoor portrait", "50% 50%"),
@@ -112,7 +113,7 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
     ],
   },
   events: {
-    hero: pin("rms", "Events hero · celebration portrait", "4c32f36e3106a85eae80029b7d243a19", "A young woman in colorful half-saree attire at her celebration", "50% 34%"),
+    hero: pin("rms", "Events hero · celebration portrait", "4c32f36e3106a85eae80029b7d243a19", "A young woman in colorful half-saree attire at her celebration", "50% 34%", "1200x"),
     album: [
       pin("rms", "Events · flowers and silk", "b1699b973973a1f6364f1c5253cc8d9d", "A young woman smiling during a traditional half-saree ceremony", "50% 36%"),
       pin("rms", "Events · family portrait", "baa466f2325a9e528dc40f6a9e905275", "A portrait in traditional South Indian celebration attire", "50% 38%"),
@@ -145,7 +146,7 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
     ],
   },
   solo: {
-    hero: pin("rms", "Solo hero · portrait with presence", "560db4dfc29a90b5bf4c9fcb3f6374b5", "A confident portrait in purple silk and traditional jewelry", "50% 38%"),
+    hero: pin("rms", "Solo hero · portrait with presence", "560db4dfc29a90b5bf4c9fcb3f6374b5", "A confident portrait in purple silk and traditional jewelry", "50% 38%", "1200x"),
     album: [
       pin("rms", "Solo · traditional portrait", "e2908e329045c7e232fd255efc65a8dd", "A young woman in colorful South Indian celebration attire", "50% 38%"),
       pin("rms", "Solo · ceremonial portrait", "3e27f62a1fe2081992dbe2020df778a4", "A woman in traditional silk photographed at her ceremony", "50% 38%"),

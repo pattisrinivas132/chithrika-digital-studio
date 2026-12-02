@@ -18,7 +18,7 @@ export default function EngagementPage() {
     <>
       <section data-surface="dark" className="overflow-hidden bg-charcoal py-16 text-ivory sm:py-24">
         <Container className="grid items-center gap-10 md:grid-cols-12 md:gap-14">
-          <Reveal className="md:col-span-6 md:col-start-2">
+          <Reveal aboveFold className="md:col-span-6 md:col-start-2">
             <Eyebrow tone="dark">Engagement portraits · Wanaparthy</Eyebrow>
             <h1 className="mt-7 font-display text-[clamp(3.6rem,8vw,7.5rem)] font-light leading-[0.9]">
               Before forever, <span className="text-gold">just us.</span>
@@ -31,7 +31,7 @@ export default function EngagementPage() {
               Plan an engagement session <span aria-hidden className="ml-8 text-base">↘</span>
             </a>
           </Reveal>
-          <Reveal delay={0.12} className="md:col-span-4 md:col-start-9">
+          <Reveal aboveFold delay={0.12} className="md:col-span-4 md:col-start-9">
             <ImageSlot alt="An engaged couple smiling together beneath a colorful floral canopy" label="Engagement hero · couple portrait" tone="dark" priority sizes="(min-width: 768px) 34vw, 100vw" className="aspect-[4/5] w-full" />
           </Reveal>
         </Container>

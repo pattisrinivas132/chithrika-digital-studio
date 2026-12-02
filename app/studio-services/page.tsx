@@ -49,7 +49,7 @@ export default function StudioServicesPage() {
     <>
       <section data-surface="dark" className="border-b border-ivory/20 bg-charcoal pt-16 text-ivory sm:pt-24">
         <Container className="pb-20">
-          <Reveal className="grid gap-10 md:grid-cols-12 md:items-end">
+          <Reveal aboveFold className="grid gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <Eyebrow tone="dark">Studio services · The print atelier</Eyebrow>
               <h1 className="mt-6 font-display text-[clamp(3.2rem,9vw,8rem)] font-light leading-[0.92]">

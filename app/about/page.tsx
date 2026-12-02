@@ -31,13 +31,13 @@ export default function AboutPage() {
     <>
       <section data-surface="dark" className="bg-charcoal pb-24 pt-16 text-ivory sm:pt-24">
         <Container className="grid items-center gap-12 xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
-          <Reveal className="max-w-5xl">
+          <Reveal aboveFold className="max-w-5xl">
               <Eyebrow tone="dark">About the studio</Eyebrow>
               <h1 className="mt-6 font-display text-[clamp(3.2rem,9.5vw,8.5rem)] font-light leading-[0.92]">
                 Life, <span className="text-gold">held in frames.</span>
               </h1>
           </Reveal>
-          <Reveal delay={0.12} className="hidden justify-end xl:flex">
+          <Reveal aboveFold delay={0.12} className="hidden justify-end xl:flex">
             <Image
               src="/brand/logo-primary-light.svg"
               alt="Chithrika Digital Studio — Life in Frames."

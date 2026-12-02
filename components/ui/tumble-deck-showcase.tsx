@@ -379,6 +379,7 @@ export default function TumbleDeckShowcase({
               alt=""
               width={720}
               height={Math.round(720 / aspect)}
+              loading="lazy"
               draggable={false}
               decoding="async"
             />

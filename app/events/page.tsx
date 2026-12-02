@@ -19,7 +19,7 @@ export default function EventsPage() {
     <>
       <section data-surface="dark" className="border-b border-ivory/20 bg-charcoal pt-16 text-ivory sm:pt-24">
         <Container>
-          <Reveal className="grid gap-8 md:grid-cols-12 md:items-end">
+          <Reveal aboveFold className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
               <Eyebrow tone="dark">South Indian ceremonies · Portraits</Eyebrow>
               <h1 className="mt-6 font-display text-[clamp(3.2rem,9.5vw,8.5rem)] font-light leading-[0.9]">
@@ -30,7 +30,7 @@ export default function EventsPage() {
               Half-saree ceremonies, milestones and family celebrations photographed with attention to the person and traditions at their heart.
             </p>
           </Reveal>
-          <Reveal delay={0.15} className="mt-14">
+          <Reveal aboveFold delay={0.15} className="mt-14">
             <ImageSlot
               alt="A wide documentary frame of a family celebration in progress"
               label="Events hero · celebration portrait"

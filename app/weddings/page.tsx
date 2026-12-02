@@ -20,7 +20,7 @@ export default function WeddingsPage() {
     <div data-surface="dark" className="bg-charcoal text-ivory">
       <section className="pb-20 pt-16 sm:pt-24">
         <Container>
-          <Reveal>
+          <Reveal aboveFold>
             <Eyebrow tone="dark">The wedding journal · Photography &amp; cinematography</Eyebrow>
             <h1 className="mt-8 max-w-5xl font-display text-[clamp(3.2rem,10vw,9rem)] font-light leading-[0.9]">
               The wedding, <span className="text-gold">as it was felt.</span>

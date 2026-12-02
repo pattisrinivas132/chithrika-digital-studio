@@ -28,7 +28,7 @@ export default async function ContactPage({
   return (
     <section data-surface="dark" className="bg-charcoal py-16 text-ivory sm:py-24">
       <Container className="grid gap-14 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
+        <Reveal aboveFold className="lg:col-span-5">
           <Eyebrow tone="dark">Contact</Eyebrow>
           <h1 className="mt-6 font-display text-[clamp(3rem,7vw,6rem)] font-light leading-[0.95]">
             Let&rsquo;s begin <span className="text-gold">the conversation.</span>
@@ -68,7 +68,7 @@ export default async function ContactPage({
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+        <Reveal aboveFold delay={0.1} className="lg:col-span-6 lg:col-start-7">
           <div className="border border-charcoal/20 bg-ivory p-6 text-charcoal sm:p-10">
             <h2 className="font-display text-3xl">Send an enquiry</h2>
             <div className="mt-8">

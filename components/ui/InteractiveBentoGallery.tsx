@@ -127,7 +127,6 @@ export function InteractiveBentoGallery({ mediaItems, title, description, autoRo
               alt={item.alt}
               fill
               sizes={slotLayout === "feature" ? "(min-width: 768px) 65vw, 100vw" : "(min-width: 768px) 32vw, 100vw"}
-              priority={index === 0}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045] group-focus-visible:scale-[1.045]"
               style={{ objectPosition: item.objectPosition ?? "center" }}
             />
