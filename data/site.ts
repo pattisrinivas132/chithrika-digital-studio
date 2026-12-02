@@ -9,9 +9,9 @@ export const siteConfig: SiteConfig = {
   region: "Wanaparthy, Telangana, India",
   isDemo: true,
   contact: {
-    phone: "9891912131",
+    phone: "8897010757",
     email: "chithrikastudios@gmail.com",
-    whatsappUrl: "https://wa.me/918989282828",
+    whatsappUrl: "https://wa.me/918897010757",
   },
   social: [],
 };
