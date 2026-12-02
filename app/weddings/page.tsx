@@ -17,13 +17,13 @@ export const metadata = createMetadata({
 
 export default function WeddingsPage() {
   return (
-    <div data-surface="light" className="bg-ivory text-charcoal">
+    <div data-surface="dark" className="bg-charcoal text-ivory">
       <section className="pb-20 pt-16 sm:pt-24">
         <Container>
           <Reveal aboveFold>
-            <Eyebrow tone="light">The wedding journal · Photography &amp; cinematography</Eyebrow>
+            <Eyebrow tone="dark">The wedding journal · Photography &amp; cinematography</Eyebrow>
             <h1 className="mt-8 max-w-5xl font-display text-[clamp(3.2rem,10vw,9rem)] font-light leading-[0.9]">
-              The wedding, <span className="text-bronze">as it was felt.</span>
+              The wedding, <span className="text-gold">as it was felt.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="mt-16">
@@ -31,6 +31,7 @@ export default function WeddingsPage() {
               <ImageSlot
                 alt="A South Indian bride and groom sharing a quiet moment in wedding attire"
                 label="Wedding hero · cinematic wide"
+                tone="dark"
                 priority
                 sizes="100vw"
                 className="aspect-[4/3] w-full sm:aspect-[21/9]"

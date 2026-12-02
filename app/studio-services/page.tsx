@@ -47,16 +47,16 @@ const featuredProducts = [
 export default function StudioServicesPage() {
   return (
     <>
-      <section data-surface="light" className="border-b border-charcoal/20 bg-ivory pt-16 text-charcoal sm:pt-24">
+      <section data-surface="dark" className="border-b border-ivory/20 bg-charcoal pt-16 text-ivory sm:pt-24">
         <Container className="pb-20">
           <Reveal aboveFold className="grid gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <Eyebrow tone="light">Studio services · The print atelier</Eyebrow>
+              <Eyebrow tone="dark">Studio services · The print atelier</Eyebrow>
               <h1 className="mt-6 font-display text-[clamp(3.2rem,9vw,8rem)] font-light leading-[0.92]">
-                Made to be <span className="text-bronze">held.</span>
+                Made to be <span className="text-gold">held.</span>
               </h1>
             </div>
-            <p className="max-w-md text-base leading-relaxed text-ink-soft md:col-span-4 md:col-start-9">
+            <p className="max-w-md text-base leading-relaxed text-beige md:col-span-4 md:col-start-9">
               Everyday studio services, from identity photographs and prints to scanning, retouching, lamination, frames and albums.
             </p>
           </Reveal>
@@ -126,7 +126,7 @@ export default function StudioServicesPage() {
       />
 
       <EnquiryBand
-        tone="ivory"
+        tone="dark"
         service="printing-framing"
         heading="Tell us what you need."
         body="Passport photos, printing, scanning, retouching, lamination, frames or albums. Send an enquiry and the studio will confirm availability and details."

@@ -17,8 +17,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <ServiceShowcase />
       <WeddingFeature />
+      <ServiceShowcase />
       <StudioServices />
       <FinalEnquiry />
     </>

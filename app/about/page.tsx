@@ -29,17 +29,17 @@ const steps = [
 export default function AboutPage() {
   return (
     <>
-      <section data-surface="light" className="bg-ivory pb-24 pt-16 text-charcoal sm:pt-24">
+      <section data-surface="dark" className="bg-charcoal pb-24 pt-16 text-ivory sm:pt-24">
         <Container className="grid items-center gap-12 xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
           <Reveal aboveFold className="max-w-5xl">
-              <Eyebrow tone="light">About the studio</Eyebrow>
+              <Eyebrow tone="dark">About the studio</Eyebrow>
               <h1 className="mt-6 font-display text-[clamp(3.2rem,9.5vw,8.5rem)] font-light leading-[0.92]">
-                Life, <span className="text-bronze">held in frames.</span>
+                Life, <span className="text-gold">held in frames.</span>
               </h1>
           </Reveal>
           <Reveal aboveFold delay={0.12} className="hidden justify-end xl:flex">
             <Image
-              src="/brand/logo-primary.svg"
+              src="/brand/logo-primary-light.svg"
               alt="Chithrika Digital Studio — Life in Frames."
               width={430}
               height={100}
@@ -65,31 +65,31 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-ivory py-24 text-charcoal sm:py-32" data-surface="light">
+      <section className="bg-charcoal py-24 text-ivory sm:py-32" data-surface="dark">
         <Container>
           <Reveal>
-            <Eyebrow tone="light">Photography approach &amp; visual storytelling</Eyebrow>
+            <Eyebrow tone="dark">Photography approach &amp; visual storytelling</Eyebrow>
             <h2 className="mt-5 max-w-3xl font-display text-5xl font-light leading-[1] sm:text-6xl">
-              Four principles <span className="text-bronze">behind every frame.</span>
+              Four principles <span className="text-gold">behind every frame.</span>
             </h2>
           </Reveal>
-          <ol className="mt-14 grid border-y border-charcoal/20 md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-ivory/20">
+          <ol className="mt-14 grid border-y border-ivory/20 md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-ivory/20">
             {principles.map((p, i) => (
-              <li key={p.title} className="border-b border-charcoal/20 py-10 last:border-b-0 lg:border-b-0 lg:px-8 lg:first:pl-0">
-                <span aria-hidden className="font-display text-3xl text-bronze">{String(i + 1).padStart(2, "0")}</span>
+              <li key={p.title} className="border-b border-ivory/20 py-10 last:border-b-0 lg:border-b-0 lg:px-8 lg:first:pl-0">
+                <span aria-hidden className="font-display text-3xl text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 font-display text-3xl">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{p.text}</p>
+                <p className="mt-3 text-sm leading-relaxed text-beige">{p.text}</p>
               </li>
             ))}
           </ol>
         </Container>
       </section>
 
-      <section className="bg-ivory py-20 text-charcoal sm:py-28" data-surface="light">
+      <section className="bg-charcoal py-20 text-ivory sm:py-28" data-surface="dark">
         <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <div className="relative mx-auto max-w-md">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-charcoal/20 bg-charcoal">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-ivory/20 bg-charcoal">
                 <Image
                   src="/images/brand/studio-owner-avatar.png"
                   alt="Portrait illustration for the studio owner profile"
@@ -102,20 +102,20 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
-            <Eyebrow tone="light">Meet the studio owner</Eyebrow>
-            <p className="mt-4 text-sm font-medium tracking-[0.16em] text-bronze">@vamsi.frames</p>
+            <Eyebrow tone="dark">Meet the studio owner</Eyebrow>
+            <p className="mt-4 text-sm font-medium tracking-[0.16em] text-gold">@vamsi.frames</p>
             <h2 className="mt-5 max-w-3xl font-display text-4xl font-light leading-[1.03] sm:text-6xl">
-              Capturing the moments <span className="text-bronze">that captivate your heart.</span>
+              Capturing the moments <span className="text-gold">that captivate your heart.</span>
             </h2>
-            <h3 className="mt-7 text-lg font-semibold">Vamsi Krishna <span className="font-normal text-ink-soft">· Founder &amp; Photographer</span></h3>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
+            <h3 className="mt-7 text-lg font-semibold">Vamsi Krishna <span className="font-normal text-beige">· Founder &amp; Photographer</span></h3>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-beige">
               Based in Wanaparthy, Vamsi photographs weddings, portraits, family sessions and milestone celebrations. He looks for the honest
               gestures between posed moments, works with natural light and gentle direction, and helps families turn their favorite frames into
               prints and albums to keep.
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex min-h-11 items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-bronze"
+              className="mt-8 inline-flex min-h-11 items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-ivory underline decoration-gold underline-offset-8 transition-colors hover:text-gold"
             >
               About the studio <span aria-hidden>→</span>
             </Link>
@@ -148,7 +148,7 @@ export default function AboutPage() {
       </section>
 
       <EnquiryBand
-        tone="ivory"
+        tone="dark"
         heading="Let's talk about your story."
         body="Tell us what you are planning and we will take it from there."
         secondary={{ href: "/studio-services", label: "Explore Services" }}

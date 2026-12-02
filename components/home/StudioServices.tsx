@@ -1,20 +1,66 @@
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Reveal } from "@/components/motion/RevealWrapper";
 import { Container } from "@/components/ui/Container";
-import { ImageSlot } from "@/components/ui/ImageSlot";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import JournalSpreadCarousel, { type JournalSpread } from "@/components/ui/journal-spread-carousel";
+import TumbleDeckShowcase, { type TumbleCard } from "@/components/ui/tumble-deck-showcase";
+import { AmbientBackground } from "@/components/ui/AmbientBackground";
+import { weddingShowcasePhotos } from "@/data/wedding-page-images";
+
+const albumSpreads: JournalSpread[] = weddingShowcasePhotos.album.map(
+  ({ id, label, src, alt, objectPosition }) => ({
+    id,
+    label,
+    image: src,
+    alt,
+    imagePosition: objectPosition,
+  }),
+);
+
+const tumbleCards: TumbleCard[] = weddingShowcasePhotos.deck.map(
+  ({ src, alt, objectPosition }) => ({ src, alt, objectPosition }),
+);
 
 export function StudioServices() {
   return (
-    <section className="photo-section" aria-labelledby="studio-heading">
-      <Container className="photo-feature photo-studio">
-        <div className="photo-feature-copy">
-          <p className="photo-kicker">In the studio</p>
-          <h2 id="studio-heading">Prints, frames<br /><em>and albums.</em></h2>
-          <p className="photo-intro">Visit us for photo printing, albums, framing, passport photographs and more.</p>
-          <ButtonLink href="/studio-services" variant="outline">Explore studio services</ButtonLink>
-        </div>
-        <ImageSlot src="/images/editorial/print-album.webp" label="Studio printing"
-          alt="Printed photographs arranged with an album" className="photo-feature-frame"
-          sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1400px) 50vw, 670px" />
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-charcoal py-10 text-ivory sm:py-12 lg:py-14" data-surface="dark">
+      <AmbientBackground variant="atelier" />
+      <Container className="relative z-10 w-full">
+        <Reveal delay={0.16} className="w-full border-t border-ivory/20 pt-5">
+          <div className="mb-5">
+            <div>
+              <Eyebrow tone="dark">Made to be opened again</Eyebrow>
+              <h3 className="mt-2 max-w-3xl font-display text-3xl font-light sm:text-4xl">Two ways to revisit <span className="text-gold">the day.</span></h3>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-2 lg:gap-8">
+            <article className="min-w-0">
+              <JournalSpreadCarousel
+                spreads={albumSpreads}
+                title="Wedding album"
+                showHeader={false}
+                showCounter={false}
+                className="!bg-none !bg-transparent"
+                height="clamp(30rem, 68svh, 44rem)"
+                autoPlay={3000}
+              />
+            </article>
+
+            <article className="min-w-0">
+              <TumbleDeckShowcase
+                cards={tumbleCards}
+                height="clamp(30rem, 68svh, 44rem)"
+                aspect={1.45}
+                depth={3}
+                autoPlay={3000}
+                background="transparent"
+                ariaLabel="Indian wedding photo deck"
+              />
+            </article>
+          </div>
+
+        </Reveal>
+
       </Container>
     </section>
   );

@@ -15,10 +15,9 @@ const manrope = Manrope({
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal"],
   variable: "--font-cormorant",
-  preload: false,
   display: "swap",
 });
 
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF9F6",
+  themeColor: "#172B40",
   width: "device-width",
   initialScale: 1,
 };

@@ -39,20 +39,20 @@ const sources = {
   },
 } as const;
 
-// The source hash identifies each reference photograph in Cloudinary.
+// These hashes are the original Pin images, served by Pinterest's image CDN.
 function pin(
   source: keyof typeof sources,
   label: string,
   hash: string,
   alt: string,
   objectPosition = "50% 42%",
-  existingAsset?: string,
+  variant: "originals" | "1200x" = "originals",
 ): ServicePhoto {
   const account = sources[source];
   return {
     id: `${source}-${hash}`,
     label,
-    src: existingAsset ?? `/images/reference/${hash}.jpg`,
+    src: `https://i.pinimg.com/${variant}/${hash.slice(0, 2)}/${hash.slice(2, 4)}/${hash.slice(4, 6)}/${hash}.jpg`,
     alt,
     objectPosition,
     photographer: account.name,
@@ -79,11 +79,11 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
     ],
   },
   baby: {
-    hero: pin("suresh", "Baby hero · family portrait", "a6de51eb7d3ccc5fc65633cae386bd15", "Parents holding their baby close during an outdoor family session", "50% 48%"),
+    hero: pin("suresh", "Baby hero · family portrait", "a6de51eb7d3ccc5fc65633cae386bd15", "Parents holding their baby close during an outdoor family session", "50% 48%", "1200x"),
     album: [
       pin("suresh", "Baby · held close", "0e0094d254ed1bef94bc4ae1e2509e44", "A father holding his baby close as the family shares a quiet moment", "50% 42%"),
       pin("suresh", "Milestone · family play", "b8f33abcd80493856a1760416ea296b7", "Parents playing with their child in a relaxed outdoor portrait", "50% 50%"),
-      pin("suresh", "Milestone · first steps", "321b836e8c3e9ba87c1d0f8d03f6c35e", "A family walking together outdoors with their young child", "50% 46%", "/images/india/newborn-indian.webp"),
+      pin("suresh", "Milestone · first steps", "321b836e8c3e9ba87c1d0f8d03f6c35e", "A family walking together outdoors with their young child", "50% 46%"),
       pin("suresh", "Baby · bright eyes", "b71cdfbeefdbf3fe2c2e24a7185d4922", "A young child looking toward the camera in soft outdoor light", "50% 46%"),
       pin("suresh", "Baby · held by family", "9584b1342f254411276bd22c46a25228", "Parents holding their baby close during a relaxed family portrait", "50% 44%"),
     ],
@@ -107,13 +107,13 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
     deck: [
       pin("rajpal", "Engagement · garden portrait", "9f443f08ea2a83aede93880467c07f99", "A couple together in a green garden setting", "50% 40%"),
       pin("rajpal", "Engagement · laughter", "4c172b511a65260ed54d3c8efade26a3", "A couple sharing a joyful moment together", "50% 38%"),
-      pin("rajpal", "Engagement · quiet embrace", "f99b0d41e57c8b1f1388c9b844cae2a4", "A couple sharing a quiet embrace in a monochrome portrait", "50% 42%", "/images/pinterest/rajpal/album-monochrome.webp"),
+      pin("rajpal", "Engagement · quiet embrace", "f99b0d41e57c8b1f1388c9b844cae2a4", "A couple sharing a quiet embrace in a monochrome portrait", "50% 42%"),
       pin("rajpal", "Engagement · wedding portrait", "e41b7f859f2fbe16f208563e09e4ff79", "A newlywed couple smiling together in traditional attire", "50% 40%"),
       pin("rajpal", "Engagement · black and white", "cc54e566d03c8d8b0e216a7ab8540134", "An engaged couple sharing a close monochrome portrait", "50% 42%"),
     ],
   },
   events: {
-    hero: pin("rms", "Events hero · celebration portrait", "4c32f36e3106a85eae80029b7d243a19", "A young woman in colorful half-saree attire at her celebration", "50% 34%"),
+    hero: pin("rms", "Events hero · celebration portrait", "4c32f36e3106a85eae80029b7d243a19", "A young woman in colorful half-saree attire at her celebration", "50% 34%", "1200x"),
     album: [
       pin("rms", "Events · flowers and silk", "b1699b973973a1f6364f1c5253cc8d9d", "A young woman smiling during a traditional half-saree ceremony", "50% 36%"),
       pin("rms", "Events · family portrait", "baa466f2325a9e528dc40f6a9e905275", "A portrait in traditional South Indian celebration attire", "50% 38%"),
@@ -131,7 +131,7 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
   },
   maternity: {
     album: [
-      pin("glare", "Maternity · together outdoors", "3007893d77c1460fbea3a9cda33579da", "An expectant couple sharing a tender moment in an open field", "50% 46%", "/images/india/maternity-littlevows.webp"),
+      pin("glare", "Maternity · together outdoors", "3007893d77c1460fbea3a9cda33579da", "An expectant couple sharing a tender moment in an open field", "50% 46%"),
       pin("glare", "Maternity · quiet connection", "5bf2b7c94b4f02a2af9f1aeeefd8cc93", "An expectant couple sharing a close, affectionate moment", "50% 42%"),
       pin("glare", "Maternity · beachside pause", "9f3dde054805480749b309a8b8f68633", "An expectant couple sharing a quiet moment beside the sea", "50% 46%"),
       pin("glare", "Maternity · held close", "c5674e60a66a33e9d4c12321f2fb8828", "An expectant couple sharing a close portrait on the beach", "50% 44%"),
@@ -141,12 +141,12 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
     deck: [
       pin("glare", "Maternity · open air", "41fa423271d06e1bd2564e24042d00e6", "An expectant mother enjoying a quiet moment outdoors", "50% 38%"),
       pin("glare", "Maternity · traditional portrait", "85435181b3ca42c9e0e386f6c54cb401", "An expectant mother in a traditional silk saree", "50% 40%"),
-      pin("suresh", "Family · parents and little one", "c77f8266bb7bb073bb8adb18fb1914f2", "Parents sharing a relaxed outdoor portrait with their child", "50% 48%", "/images/pinterest/suresh/family-walk.webp"),
+      pin("suresh", "Family · parents and little one", "c77f8266bb7bb073bb8adb18fb1914f2", "Parents sharing a relaxed outdoor portrait with their child", "50% 48%"),
       pin("suresh", "Family · a quiet afternoon", "6704f3595b3a2139438205a4af7d28fc", "A family enjoying a calm moment together outdoors", "50% 46%"),
     ],
   },
   solo: {
-    hero: pin("rms", "Solo hero · portrait with presence", "560db4dfc29a90b5bf4c9fcb3f6374b5", "A confident portrait in purple silk and traditional jewelry", "50% 38%"),
+    hero: pin("rms", "Solo hero · portrait with presence", "560db4dfc29a90b5bf4c9fcb3f6374b5", "A confident portrait in purple silk and traditional jewelry", "50% 38%", "1200x"),
     album: [
       pin("rms", "Solo · traditional portrait", "e2908e329045c7e232fd255efc65a8dd", "A young woman in colorful South Indian celebration attire", "50% 38%"),
       pin("rms", "Solo · ceremonial portrait", "3e27f62a1fe2081992dbe2020df778a4", "A woman in traditional silk photographed at her ceremony", "50% 38%"),
@@ -166,14 +166,14 @@ const baseServicePhotoSets: Record<string, ServicePhotoSet> = {
     album: [
       pin("rajpal", "Studio · intimate portrait", "a72a9830496b75da0ff1b2c6f3b38f18", "A couple sharing a close portrait at an evening celebration", "50% 40%"),
       pin("rajpal", "Studio · printed story", "1b4ffb0130857349fddf633d90219762", "A newlywed couple together on a heritage staircase", "50% 42%"),
-      pin("rajpal", "Studio · a quiet embrace", "1a5d3076ba403bbda78d1b997cb89c6b", "A couple sharing a close, quiet portrait", "50% 42%", "/images/editorial/engagement-story.webp"),
+      pin("rajpal", "Studio · a quiet embrace", "1a5d3076ba403bbda78d1b997cb89c6b", "A couple sharing a close, quiet portrait", "50% 42%"),
       pin("rajpal", "Studio · garden portrait", "89a51357612e6b0988cb468c814dab55", "A couple together in a green garden setting", "50% 42%"),
       pin("rajpal", "Studio · formal portrait", "62de51d6133c22fe9a862014476426ec", "A couple sharing a composed formal portrait", "50% 42%"),
     ],
     deck: [
       pin("rajpal", "Studio · portrait print", "7fd2d6704618c80d968ae63ebbc68a5e", "A couple walking together in traditional celebration attire", "50% 40%"),
       pin("rajpal", "Studio · framed memory", "c0ef355a60b31d52237aff2ba9397863", "A couple sharing a joyful portrait indoors", "50% 40%"),
-      pin("rajpal", "Studio · evening together", "251c22e9045e2269bd284ace0a7c8971", "A couple sharing an evening portrait in formal attire", "50% 42%", "/images/pinterest/rajpal/album-evening.webp"),
+      pin("rajpal", "Studio · evening together", "251c22e9045e2269bd284ace0a7c8971", "A couple sharing an evening portrait in formal attire", "50% 42%"),
       pin("rajpal", "Studio · celebration portrait", "343997fd33b1e35ea88a9e5ff2ecc70b", "A couple sharing a close portrait at their celebration", "50% 42%"),
       pin("rajpal", "Studio · quiet frame", "132ddb35b93d24a322f96d3ec6bb7335", "A couple sharing a soft monochrome portrait", "50% 42%"),
     ],

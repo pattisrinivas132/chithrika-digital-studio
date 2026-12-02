@@ -99,8 +99,8 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
                 className={cn(
                   "min-h-11 shrink-0 rounded-full border px-5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition-colors",
                   isActive
-                    ? "border-charcoal bg-charcoal text-ivory"
-                    : "border-charcoal/25 text-charcoal hover:border-bronze hover:text-bronze",
+                    ? "border-gold bg-gold text-charcoal"
+                    : "border-ivory/30 text-ivory hover:border-gold hover:text-gold",
                 )}
               >
                 {category}

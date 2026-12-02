@@ -17,14 +17,14 @@ export const metadata = createMetadata({
 export default function BabyNewbornPage() {
   return (
     <>
-      <section data-surface="light" className="bg-ivory py-20 text-charcoal sm:py-28">
+      <section data-surface="dark" className="bg-charcoal py-20 text-ivory sm:py-28">
         <Container className="text-center">
           <Reveal aboveFold>
-            <Eyebrow tone="light">Baby · Birthday · Milestones</Eyebrow>
+            <Eyebrow tone="dark">Baby · Birthday · Milestones</Eyebrow>
             <h1 className="mx-auto mt-6 max-w-3xl font-display text-[clamp(3.2rem,9vw,7.5rem)] font-light leading-[0.94]">
-              Little days, <span className="text-bronze">big memories.</span>
+              Little days, <span className="text-gold">big memories.</span>
             </h1>
-            <p className="mx-auto mt-8 max-w-md text-base leading-relaxed text-ink-soft">
+            <p className="mx-auto mt-8 max-w-md text-base leading-relaxed text-beige">
               Outdoor portraits for birthdays and growing-up milestones, with time for movement, play and the people your child loves.
             </p>
           </Reveal>
@@ -32,6 +32,7 @@ export default function BabyNewbornPage() {
             <ImageSlot
               alt="A family enjoying an outdoor portrait session with their young child"
               label="Baby hero · family portrait"
+              tone="dark"
               priority
               sizes="(min-width: 640px) 36rem, 100vw"
               className="aspect-[4/5] w-full"

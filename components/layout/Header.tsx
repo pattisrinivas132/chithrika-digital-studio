@@ -13,7 +13,10 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const navigationText = "text-charcoal";
+  const [scrolled, setScrolled] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+  const isHome = pathname === "/";
+  const navigationText = "text-ivory";
   const servicesRef = useRef<HTMLDivElement>(null);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
   const servicesHoverTimerRef = useRef<number | null>(null);
@@ -44,6 +47,49 @@ export function Header() {
       servicesHoverTimerRef.current = null;
     }, 160);
   }, [cancelServicesHoverClose]);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    let accumulatedDelta = 0;
+    let hasScrolled = false;
+
+    const initialSyncFrame = window.requestAnimationFrame(() => {
+      if (hasScrolled) return;
+      previousY = window.scrollY;
+      setScrolled(previousY > 8);
+      setNavHidden(false);
+    });
+
+    const onScroll = () => {
+      hasScrolled = true;
+      const currentY = window.scrollY;
+      const delta = currentY - previousY;
+
+      if (currentY <= 8) {
+        setScrolled(false);
+        setNavHidden(false);
+        accumulatedDelta = 0;
+      } else {
+        setScrolled(true);
+        accumulatedDelta += delta;
+        if (accumulatedDelta > 10) {
+          setNavHidden(true);
+          accumulatedDelta = 0;
+        } else if (accumulatedDelta < -10) {
+          setNavHidden(false);
+          accumulatedDelta = 0;
+        }
+      }
+
+      previousY = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(initialSyncFrame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     window.addEventListener("popstate", closeAll);
@@ -125,10 +171,24 @@ export function Header() {
     );
 
   return (
-    <header className={cn("photo-header sticky top-0 z-50 h-[72px] border-b border-charcoal/15 bg-ivory", mobileOpen && "z-[90]")}>
-      <div className="mx-auto flex h-full max-w-[88rem] items-center justify-between px-5 sm:px-8 lg:px-12">
+    <header
+      className={cn(
+        "top-0 z-50 h-[88px] w-full px-3 pt-3 transition-[transform,background-color] duration-300 sm:px-6",
+        isHome ? "fixed" : "sticky",
+        isHome && scrolled ? "bg-charcoal/90 backdrop-blur-md" : "bg-transparent",
+        mobileOpen && "z-[90]",
+        navHidden && !mobileOpen ? "-translate-y-full pointer-events-none" : "",
+      )}
+      aria-hidden={navHidden && !mobileOpen}
+      inert={navHidden && !mobileOpen}
+    >
+      <div
+        className={cn(
+          "mx-auto flex h-16 max-w-[88rem] items-center justify-between rounded-full border border-ivory/25 bg-charcoal/75 px-5 shadow-[0_12px_36px_-24px_rgba(23,43,64,0.5)] backdrop-blur-md transition-colors sm:px-8 lg:px-12",
+        )}
+      >
         <Link href="/" aria-label="CHITHRIKA DIGITAL STUDIO, home" onClick={closeAll}>
-          <Wordmark />
+          <Wordmark tone="dark" priority />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
@@ -228,7 +288,7 @@ export function Header() {
           <Link
             href={bookingCta.href}
             onClick={closeAll}
-            className="inline-flex min-h-11 items-center whitespace-nowrap bg-charcoal px-6 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-bronze"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ivory px-6 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-charcoal transition-colors hover:bg-gold"
           >
             {bookingCta.label}
           </Link>
@@ -259,7 +319,7 @@ export function Header() {
           ref={mobileNavRef}
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-ivory px-5 pb-12 pt-6 sm:px-8 lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[88px] z-40 overflow-y-auto bg-ivory px-5 pb-12 pt-6 sm:px-8 lg:hidden"
         >
           <ul className="divide-y divide-charcoal/15 border-y border-charcoal/15">
             {[mainLinks.home].map((link) => (

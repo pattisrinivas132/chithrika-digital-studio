@@ -26,20 +26,20 @@ export default async function ContactPage({
   const hasContact = Boolean(contact.phone || contact.email || contact.whatsappUrl || contact.address || contact.hours);
 
   return (
-    <section data-surface="light" className="bg-ivory py-16 text-charcoal sm:py-24">
+    <section data-surface="dark" className="bg-charcoal py-16 text-ivory sm:py-24">
       <Container className="grid gap-14 lg:grid-cols-12">
         <Reveal aboveFold className="lg:col-span-5">
-          <Eyebrow tone="light">Contact</Eyebrow>
+          <Eyebrow tone="dark">Contact</Eyebrow>
           <h1 className="mt-6 font-display text-[clamp(3rem,7vw,6rem)] font-light leading-[0.95]">
-            Let&rsquo;s begin <span className="text-bronze">the conversation.</span>
+            Let&rsquo;s begin <span className="text-gold">the conversation.</span>
           </h1>
-          <p className="mt-8 max-w-md text-base leading-relaxed text-ink-soft">
+          <p className="mt-8 max-w-md text-base leading-relaxed text-beige">
             Tell us about the occasion, the date and what you have in mind. We serve {siteConfig.region.replace(", India", "")} and surrounding areas.
           </p>
 
-          <div className="mt-10 border-t border-charcoal/25 pt-6">
+          <div className="mt-10 border-t border-ivory/25 pt-6">
             {hasContact ? (
-              <ul className="space-y-2 text-base text-charcoal">
+              <ul className="space-y-2 text-base text-ivory">
                 {contact.phone && (
                   <li>
                     <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
@@ -61,7 +61,7 @@ export default async function ContactPage({
                 {contact.hours && <li>{contact.hours}</li>}
               </ul>
             ) : (
-              <p className="text-sm leading-relaxed text-ink-soft">
+              <p className="text-sm leading-relaxed text-beige">
                 The studio&rsquo;s phone, email and address will be published here once they are confirmed.
               </p>
             )}
