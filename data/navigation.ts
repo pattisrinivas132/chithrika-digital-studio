@@ -16,11 +16,16 @@ const studioServicesLink: NavLink = {
   description: "Prints, portraits, frames and albums",
 };
 
-export const serviceLinks: NavLink[] = [...photographyServiceLinks, studioServicesLink];
+export const photoGalleryLink: NavLink = {
+  label: "Photo Gallery",
+  href: "/services/photo-gallery",
+  description: "Browse photographs from every service",
+};
+
+export const serviceLinks: NavLink[] = [...photographyServiceLinks, studioServicesLink, photoGalleryLink];
 
 export const mainLinks = {
   home: { label: "Home", href: "/" } as NavLink,
-  portfolio: { label: "Portfolio", href: "/portfolio" } as NavLink,
   about: { label: "About", href: "/about" } as NavLink,
   contact: { label: "Contact", href: "/contact" } as NavLink,
   imageCredits: { label: "Image Credits", href: "/image-credits" } as NavLink,
@@ -39,7 +44,7 @@ export const sitemapRoutes: string[] = [
   "/maternity-family",
   "/solo-portraits",
   "/studio-services",
-  "/portfolio",
+  photoGalleryLink.href,
   "/about",
   "/contact",
   "/image-credits",

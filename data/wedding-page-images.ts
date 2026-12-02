@@ -5,7 +5,7 @@ const baseWeddingPageImages = [
   {
     id: "reve-wedding-hero",
     label: "Wedding hero · cinematic wide",
-    src: "https://i.pinimg.com/originals/d7/97/fd/d797fd6e5e58f137d2697b17fbb6356b.jpg",
+    src: "/images/reference/d797fd6e5e58f137d2697b17fbb6356b.jpg",
     alt: "Newlyweds sharing a joyful close portrait in South Indian wedding attire",
     objectPosition: "center 43%",
     dimensions: "3273 × 4096",
@@ -15,7 +15,7 @@ const baseWeddingPageImages = [
   {
     id: "reve-cinema-still",
     label: "Cinematography · still frame",
-    src: "https://i.pinimg.com/originals/66/e9/f6/66e9f6d8edc79a8090c6bc0246575f78.jpg",
+    src: "/images/reference/66e9f6d8edc79a8090c6bc0246575f78.jpg",
     alt: "A bride and groom sharing a tender moment during their wedding ceremony",
     objectPosition: "center 42%",
     dimensions: "1440 × 1920",

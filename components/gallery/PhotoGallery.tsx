@@ -5,12 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { portfolioCategories, type PortfolioCategory, type PortfolioItem } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
-interface PortfolioGalleryProps {
+const batchSize = 24;
+
+interface PhotoGalleryProps {
   items: PortfolioItem[];
 }
 
-export function PortfolioGallery({ items }: PortfolioGalleryProps) {
+export function PhotoGallery({ items }: PhotoGalleryProps) {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategory | "All">("All");
+  const [visibleCount, setVisibleCount] = useState(batchSize);
   const [activeItem, setActiveItem] = useState<PortfolioItem | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -86,7 +89,7 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
 
   return (
     <>
-      <section className="pb-20" aria-label="Portfolio gallery">
+      <section className="pb-20" aria-label="Photo gallery">
         <div className="mb-9 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
           {(["All", ...portfolioCategories] as const).map((category) => {
             const isActive = activeCategory === category;
@@ -95,7 +98,10 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
                 key={category}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setVisibleCount(batchSize);
+                }}
                 className={cn(
                   "min-h-11 shrink-0 rounded-full border px-5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition-colors",
                   isActive
@@ -109,8 +115,8 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
           })}
         </div>
 
-        <ul className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleItems.map((item, index) => (
+        <ul className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-3">
+          {visibleItems.slice(0, visibleCount).map((item, index) => (
             <li key={item.id}>
               <button
                 type="button"
@@ -124,7 +130,7 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
                   fill
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "auto"}
-                  sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                  sizes="(min-width: 1408px) 424px, (min-width: 1024px) 31vw, 46vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transition-none"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#101d2b]/90 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
@@ -138,6 +144,20 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
             </li>
           ))}
         </ul>
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <p className="text-sm text-beige" role="status">
+            {Math.min(visibleCount, visibleItems.length)} of {visibleItems.length} photos
+          </p>
+          {visibleCount < visibleItems.length && (
+            <button
+              type="button"
+              className="min-h-12 rounded-md border border-gold px-6 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-charcoal"
+              onClick={() => setVisibleCount(count => count + batchSize)}
+            >
+              Show more photos
+            </button>
+          )}
+        </div>
       </section>
 
       {activeItem && (
@@ -145,7 +165,7 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-labelledby="portfolio-dialog-title"
+          aria-labelledby="photo-gallery-dialog-title"
           onClick={(event) => {
             if (event.target === event.currentTarget) setActiveItem(null);
           }}
@@ -195,7 +215,7 @@ export function PortfolioGallery({ items }: PortfolioGalleryProps) {
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-gold">
                 {activeItem.category}
               </p>
-              <h2 id="portfolio-dialog-title" className="mt-2 font-display text-3xl font-light sm:text-4xl">
+              <h2 id="photo-gallery-dialog-title" className="mt-2 font-display text-3xl font-light sm:text-4xl">
                 {activeItem.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-beige">{activeItem.description}</p>

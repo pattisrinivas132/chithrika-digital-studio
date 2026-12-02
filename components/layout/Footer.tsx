@@ -63,7 +63,7 @@ export function Footer() {
           <nav aria-label="Footer studio" className="min-w-0 xl:col-span-1">
             <h2 className={headingClass}>Studio</h2>
             <ul className="mt-4">
-              {[mainLinks.portfolio, mainLinks.about, mainLinks.contact, mainLinks.imageCredits].map((l) => (
+              {[mainLinks.about, mainLinks.contact, mainLinks.imageCredits].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={linkClass}>{l.label}</Link>
                 </li>

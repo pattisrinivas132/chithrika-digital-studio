@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/layout/Wordmark";
-import { bookingCta, mainLinks, serviceLinks } from "@/data/navigation";
+import { bookingCta, mainLinks, photoGalleryLink, serviceLinks } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 const linkBase = "relative inline-flex min-h-11 items-center text-[0.8rem] font-semibold uppercase tracking-[0.16em] transition-colors";
@@ -22,13 +22,14 @@ export function Header() {
   const servicesHoverTimerRef = useRef<number | null>(null);
   const servicesPointerTypeRef = useRef<string | null>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
-  const mobileNavRef = useRef<HTMLElement>(null);
+  const mobileNavRef = useRef<HTMLDialogElement>(null);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const servicesActive = serviceLinks.some((l) => isActive(l.href));
 
   const closeAll = useCallback(() => {
+    if (mobileNavRef.current?.open) mobileNavRef.current.close();
     setMobileOpen(false);
     setServicesOpen(false);
   }, []);
@@ -65,7 +66,7 @@ export function Header() {
       const currentY = window.scrollY;
       const delta = currentY - previousY;
 
-      if (currentY <= 8) {
+      if (currentY <= 8 || !window.matchMedia("(min-width: 1024px)").matches) {
         setScrolled(false);
         setNavHidden(false);
         accumulatedDelta = 0;
@@ -99,12 +100,13 @@ export function Header() {
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
     const onBreakpointChange = () => {
+      setNavHidden(false);
+      closeAll();
       if (desktopQuery.matches && mobileOpen) {
         document.querySelector<HTMLElement>('nav[aria-label="Primary"] a[href]')?.focus();
       } else if (!desktopQuery.matches && servicesOpen) {
         mobileMenuButtonRef.current?.focus();
       }
-      closeAll();
     };
     desktopQuery.addEventListener("change", onBreakpointChange);
     return () => desktopQuery.removeEventListener("change", onBreakpointChange);
@@ -113,27 +115,11 @@ export function Header() {
   useEffect(() => () => cancelServicesHoverClose(), [cancelServicesHoverClose]);
 
   useEffect(() => {
-    if (!servicesOpen && !mobileOpen) return;
+    if (!servicesOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (servicesOpen) servicesButtonRef.current?.focus();
-      if (mobileOpen) mobileMenuButtonRef.current?.focus();
+      servicesButtonRef.current?.focus();
       setServicesOpen(false);
-      setMobileOpen(false);
-    };
-    const onMobileNavKey = (e: KeyboardEvent) => {
-      if (!mobileOpen || e.key !== "Tab" || !mobileNavRef.current) return;
-      const focusable = Array.from(mobileNavRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === mobileMenuButtonRef.current)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
     };
     const onPointer = (e: PointerEvent) => {
       if (servicesOpen && servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
@@ -142,25 +128,23 @@ export function Header() {
       }
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("keydown", onMobileNavKey);
     document.addEventListener("pointerdown", onPointer);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("keydown", onMobileNavKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [servicesOpen, mobileOpen, cancelServicesHoverClose]);
+  }, [servicesOpen, cancelServicesHoverClose]);
 
   useEffect(() => {
-    if (mobileOpen) mobileNavRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
-  }, [mobileOpen]);
-
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const previous = document.body.style.overflow;
+    const dialog = mobileNavRef.current;
+    if (!mobileOpen || !dialog) return;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>(".mobile-navigation-close")?.focus();
     return () => {
-      document.body.style.overflow = previous;
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
     };
   }, [mobileOpen]);
 
@@ -254,7 +238,7 @@ export function Header() {
                 onPointerLeave={(event) => {
                   if (event.pointerType === "mouse") scheduleServicesHoverClose();
                 }}
-                className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-2xl border border-charcoal/15 bg-ivory py-2 shadow-[0_18px_40px_-24px_rgba(23,43,64,0.45)]"
+                className="absolute left-1/2 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] w-72 -translate-x-1/2 overflow-y-auto rounded-2xl border border-charcoal/15 bg-ivory py-2 shadow-[0_18px_40px_-24px_rgba(23,43,64,0.45)]"
               >
                 {serviceLinks.map((link) => (
                   <li key={link.href}>
@@ -273,7 +257,7 @@ export function Header() {
             )}
           </div>
 
-          {[mainLinks.portfolio, mainLinks.about, mainLinks.contact].map((link) => (
+          {[mainLinks.about, mainLinks.contact].map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -297,94 +281,76 @@ export function Header() {
         <button
           ref={mobileMenuButtonRef}
           type="button"
-          className={cn(
-            "inline-flex min-h-11 items-center gap-3 px-1 text-[0.78rem] font-semibold uppercase tracking-[0.16em] lg:hidden",
-            navigationText,
-          )}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="mobile-menu-trigger lg:hidden"
+          aria-label="Open navigation menu"
+          aria-haspopup="dialog"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
-          onClick={() => setMobileOpen((o) => !o)}
+          onClick={() => setMobileOpen(true)}
         >
-          {mobileOpen ? "Close" : "Menu"}
-          <span aria-hidden className="flex w-6 flex-col gap-1.5">
-            <span className={cn("h-px bg-current transition-transform", mobileOpen && "translate-y-[3.5px] rotate-45")} />
-            <span className={cn("h-px bg-current transition-transform", mobileOpen && "-translate-y-[3.5px] -rotate-45")} />
-          </span>
+          Menu
+          <span aria-hidden className="mobile-menu-icon"><span /><span /></span>
         </button>
       </div>
 
       {mobileOpen && (
-        <nav
+        <dialog
           ref={mobileNavRef}
           id="mobile-nav"
-          aria-label="Mobile"
-          className="fixed inset-x-0 bottom-0 top-[88px] z-40 overflow-y-auto bg-ivory px-5 pb-12 pt-6 sm:px-8 lg:hidden"
+          aria-label="Main navigation"
+          className="mobile-navigation"
+          onCancel={event => { event.preventDefault(); closeAll(); }}
+          onClick={event => { if (event.target === event.currentTarget) closeAll(); }}
         >
-          <ul className="divide-y divide-charcoal/15 border-y border-charcoal/15">
-            {[mainLinks.home].map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={closeAll}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-14 items-center justify-between font-display text-3xl",
-                    isActive(link.href) ? "text-bronze" : "text-charcoal",
-                  )}
-                >
-                  {link.label}
-                  <span aria-hidden className="text-base text-bronze">→</span>
-                </Link>
-              </li>
-            ))}
-            <li className="py-4">
-              <p className="px-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-bronze">Services</p>
-              <ul className="mt-1 divide-y divide-charcoal/10">
-                {serviceLinks.map((link) => (
+          <div className="mobile-navigation-shell">
+            <div className="mobile-navigation-heading">
+              <Link href="/" aria-label="Chithrika Digital Studio, home" onClick={closeAll}>
+                <Wordmark tone="dark" />
+              </Link>
+              <button className="mobile-navigation-close" type="button" aria-label="Close navigation menu" onClick={closeAll}>
+                <span aria-hidden>×</span>
+              </button>
+            </div>
+            <nav className="mobile-navigation-content" aria-label="Mobile">
+              <ul className="mobile-navigation-primary">
+                {[mainLinks.home, mainLinks.about, mainLinks.contact].map(link => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={closeAll}
-                      aria-current={isActive(link.href) ? "page" : undefined}
-                      className={cn(
-                        "flex min-h-12 items-center justify-between font-display text-2xl",
-                        isActive(link.href) ? "text-bronze" : "text-charcoal",
-                      )}
-                    >
+                    <Link href={link.href} onClick={closeAll} aria-current={isActive(link.href) ? "page" : undefined}>
                       {link.label}
-                      <span aria-hidden className="text-base text-bronze">→</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-            </li>
-            {[mainLinks.portfolio, mainLinks.about, mainLinks.contact].map((link) => (
-              <li key={link.href}>
+
+              <section className="mobile-navigation-services" aria-labelledby="mobile-services-label">
+                <h2 id="mobile-services-label">Services</h2>
                 <Link
-                  href={link.href}
+                  className="mobile-navigation-gallery"
+                  href={photoGalleryLink.href}
                   onClick={closeAll}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-14 items-center justify-between font-display text-3xl",
-                    isActive(link.href) ? "text-bronze" : "text-charcoal",
-                  )}
+                  aria-current={isActive(photoGalleryLink.href) ? "page" : undefined}
                 >
-                  {link.label}
-                  <span aria-hidden className="text-base text-bronze">→</span>
+                  <span className="mobile-gallery-icon" aria-hidden="true"><span /></span>
+                  <span><strong>{photoGalleryLink.label}</strong><small>{photoGalleryLink.description}</small></span>
                 </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={bookingCta.href}
-            onClick={closeAll}
-            className="mt-8 flex min-h-14 items-center justify-center rounded-full bg-charcoal text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-ivory"
-          >
-            {bookingCta.label}
-          </Link>
-        </nav>
+                <ul className="mobile-navigation-grid">
+                  {serviceLinks.filter(link => link.href !== photoGalleryLink.href).map(link => (
+                    <li key={link.href}>
+                      <Link href={link.href} onClick={closeAll} aria-current={isActive(link.href) ? "page" : undefined}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </nav>
+            <div className="mobile-navigation-booking">
+              <Link href={bookingCta.href} onClick={closeAll}>{bookingCta.label}</Link>
+            </div>
+          </div>
+        </dialog>
       )}
+
     </header>
   );
 }

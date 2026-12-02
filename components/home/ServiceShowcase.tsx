@@ -25,7 +25,7 @@ export function ServiceShowcase() {
     .filter((story) => story !== undefined);
 
   return (
-    <section className="relative isolate overflow-hidden py-16 md:py-24 lg:py-32">
+    <section id="photography-services" className="scroll-mt-24 relative isolate overflow-hidden py-16 md:py-24 lg:py-32">
       <AmbientBackground variant="stories" />
       <Container className="relative z-10">
         <Reveal className="grid items-end gap-8 border-t border-charcoal/20 pt-5 md:grid-cols-12 md:gap-10">
