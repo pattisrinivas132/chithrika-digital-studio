@@ -45,17 +45,17 @@ export function ServiceShowcase() {
             <li key={story.slug} className="min-w-0">
               <Link href={story.href} className="group block focus-visible:outline-offset-4">
                 <PointerPhoto className="home-photo-card group relative isolate aspect-[4/5]">
-                  <ImageReveal className="absolute inset-0 overflow-hidden bg-beige" delay={index * 0.06}>
+                  <ImageReveal className="absolute inset-0 overflow-hidden bg-beige" quick delay={(index % 3) * 0.035}>
                     <ImageSlot
                       alt={story.imageAlt}
                       label={showcaseImages[story.slug]}
                       tone="beige"
-                      sizes="(min-width: 1280px) 30vw, (min-width: 640px) 46vw, 100vw"
+                      sizes="(min-width: 1408px) 411px, (min-width: 1280px) calc((100vw - 160px) / 3), (min-width: 1024px) calc((100vw - 128px) / 2), (min-width: 640px) calc((100vw - 96px) / 2), calc(100vw - 40px)"
                       className="h-full w-full"
                     />
                   </ImageReveal>
                 </PointerPhoto>
-                <div className="mt-4 border-t border-charcoal/20 pt-4 sm:mt-5">
+                <div className="home-category-copy mt-4 border-t pt-4 sm:mt-5">
                   <div className="flex items-center justify-between gap-4">
                     <Eyebrow>{story.eyebrow}</Eyebrow>
                     <span aria-hidden className="text-lg text-bronze transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>

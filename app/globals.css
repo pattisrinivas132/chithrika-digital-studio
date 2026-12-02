@@ -444,19 +444,19 @@ body > header:has(nav[aria-label="Primary"]) {
   color: #f0c69e;
 }
 
-#main > section:has(video[poster]) {
+#main > section:has(.hero-film-frame) {
   background:
     radial-gradient(ellipse at 84% 38%, #62323d 0%, transparent 49%),
     linear-gradient(130deg, #21161b 24%, #3a222c 100%);
 }
 
-#main section:has(video[poster]) [class*="aspect-"]:has(> video) {
+#main section:has(.hero-film-frame) .hero-film-frame {
   border-color: var(--studio-edge);
   border-radius: 1rem;
   box-shadow: 0 20px 65px #180e19a0, 0 0 0 5px #d2a17e17;
 }
 
-#main section:has(video[poster]) video + div {
+#main section:has(.hero-film-frame) video + div {
   border-color: #f3d3ac69;
   border-radius: .65rem;
 }
@@ -550,7 +550,27 @@ body > footer {
 }
 
 @media (max-width: 639px) {
-  #main > section:has(video[poster]) > div { min-height: auto; padding-top: 6.4rem; }
-  #main section:has(video[poster]) [class*="aspect-"]:has(> video) { box-shadow: 0 12px 32px #180e1970; }
+  #main > section:has(.hero-film-frame) > div { min-height: auto; padding-top: 6.4rem; }
+  #main section:has(.hero-film-frame) .hero-film-frame { box-shadow: 0 12px 32px #180e1970; }
   .ambient-field--atelier::after { inset: -15%; }
+}
+
+#main .home-category-copy {
+  border-color: #80513e;
+}
+
+#main .home-photo-card {
+  border: 1px solid #80513e;
+}
+
+#main section:has(.home-photo-card) a:focus-visible {
+  outline: 2px solid #80513e;
+  outline-offset: 5px;
+}
+
+.enquiry-service-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%2380513e' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
 }

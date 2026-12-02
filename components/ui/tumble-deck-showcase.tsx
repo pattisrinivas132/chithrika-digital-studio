@@ -129,7 +129,7 @@ export default function TumbleDeckShowcase({
       if (slotK.current[j] !== k) {
         slotK.current[j] = k
         const c = cards[wrap(k, n)]
-        img.src = cloudinaryImageUrl(c.src, 1600)
+        img.src = cloudinaryImageUrl(c.src, 960)
         img.alt = c.alt ?? ""
         img.style.objectPosition = c.objectPosition ?? "50% 50%"
       }

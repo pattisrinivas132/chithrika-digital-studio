@@ -14,7 +14,7 @@ interface EnquiryFormProps {
 }
 
 const inputClass =
-  "mt-2 block min-h-12 w-full border border-charcoal/40 bg-ivory px-4 py-3 text-base text-charcoal placeholder:text-ink-soft/70 focus:border-bronze";
+  "mt-2 block min-h-12 w-full rounded-sm border border-bronze bg-ivory px-4 py-3 text-base text-charcoal placeholder:text-ink-soft/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze aria-invalid:border-[#8a2b1f]";
 
 function Field({
   id,
@@ -166,7 +166,7 @@ export function EnquiryForm({ whatsappUrl, defaultService }: EnquiryFormProps) {
       </div>
 
       <Field id="service" label="Photography service" error={errors.service}>
-        <select id="service" name="service" required defaultValue={defaultService ?? ""} className={inputClass} {...aria("service")}>
+        <select id="service" name="service" required defaultValue={defaultService ?? ""} className={cn(inputClass, "enquiry-service-select pr-11")} {...aria("service")}>
           <option value="" disabled>Choose a service</option>
           {enquiryServiceOptions.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>

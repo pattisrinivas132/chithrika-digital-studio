@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { cloudinaryImageUrl, cloudinaryVideoUrl } from "@/lib/cloudinary";
+import { cloudinaryVideoUrl } from "@/lib/cloudinary";
 
 const VIDEO_PATH = "/images/brand/video.mp4";
 const POSTER_PATH = "/images/home-refresh/home-wedding-ritual.webp";
 const videoSrc = cloudinaryVideoUrl(VIDEO_PATH);
-const posterSrc = cloudinaryImageUrl(POSTER_PATH, 1280);
 const VIDEO_LOAD_DELAY_MS = 450;
 
 function playVideo(video: HTMLVideoElement) {
@@ -22,6 +22,8 @@ function playVideo(video: HTMLVideoElement) {
 export function HeroVideo() {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [posterReady, setPosterReady] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(false);
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function HeroVideo() {
   }, []);
 
   useEffect(() => {
-    if (!motionAllowed || !("IntersectionObserver" in window)) return;
+    if (!posterReady || !motionAllowed || !("IntersectionObserver" in window)) return;
 
     const frame = frameRef.current;
     const video = videoRef.current;
@@ -70,7 +72,7 @@ export function HeroVideo() {
         video.load();
         playVideo(video);
       }, VIDEO_LOAD_DELAY_MS);
-    }, { rootMargin: "180px 0px", threshold: 0.1 });
+    }, { rootMargin: "0px", threshold: 0.1 });
 
     observer.observe(frame);
     return () => {
@@ -78,13 +80,24 @@ export function HeroVideo() {
       if (loadTimeout !== undefined) window.clearTimeout(loadTimeout);
       video.pause();
     };
-  }, [motionAllowed]);
+  }, [motionAllowed, posterReady]);
 
   return (
     <div
       ref={frameRef}
-      className="relative isolate aspect-[4/3] w-full min-w-0 overflow-hidden rounded-[1.5rem] border border-ivory/20 bg-charcoal shadow-[0_28px_80px_rgba(0,0,0,0.3)] sm:aspect-[16/11] md:aspect-[16/10]"
+      className="hero-film-frame relative isolate aspect-[4/3] w-full min-w-0 overflow-hidden rounded-[1.5rem] border border-ivory/20 bg-charcoal shadow-[0_28px_80px_rgba(0,0,0,0.3)] sm:aspect-[16/11] md:aspect-[16/10]"
     >
+      <Image
+        src={POSTER_PATH}
+        alt=""
+        fill
+        sizes="(min-width: 1408px) 720px, (min-width: 1024px) 54vw, calc(100vw - 40px)"
+        loading="eager"
+        fetchPriority="high"
+        onLoad={() => setPosterReady(true)}
+        onError={() => setPosterReady(true)}
+        className="object-cover"
+      />
       <video
         ref={videoRef}
         aria-hidden="true"
@@ -92,11 +105,12 @@ export function HeroVideo() {
         width={1280}
         height={800}
         className="absolute inset-0 size-full object-cover"
+        style={{ opacity: hasPlayed ? 1 : 0 }}
+        onPlaying={() => setHasPlayed(true)}
         muted
         loop
         playsInline
         preload="none"
-        poster={posterSrc}
       />
       <div
         aria-hidden="true"

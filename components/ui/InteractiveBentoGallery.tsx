@@ -126,7 +126,9 @@ export function InteractiveBentoGallery({ mediaItems, title, description, autoRo
               src={item.url}
               alt={item.alt}
               fill
-              sizes={slotLayout === "feature" ? "(min-width: 768px) 65vw, 100vw" : "(min-width: 768px) 32vw, 100vw"}
+              sizes={slotLayout === "feature"
+                ? "(min-width: 1408px) 869px, (min-width: 768px) 63vw, calc(100vw - 40px)"
+                : "(min-width: 1408px) 427px, (min-width: 768px) 30vw, calc(100vw - 40px)"}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045] group-focus-visible:scale-[1.045]"
               style={{ objectPosition: item.objectPosition ?? "center" }}
             />
