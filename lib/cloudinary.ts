@@ -18,7 +18,7 @@ function cloudinaryAssetUrl(src: string, resourceType: CloudinaryResourceType, t
   const assetPath = canonicalSrc.slice("/images/".length);
   const hasSupportedExtension =
     resourceType === "image"
-      ? assetPath.endsWith(".webp") || assetPath.endsWith(".jpg") || assetPath.endsWith(".png")
+      ? assetPath.endsWith(".webp") || assetPath.endsWith(".jpeg") || assetPath.endsWith(".jpg") || assetPath.endsWith(".png")
       : assetPath.endsWith(".mp4");
 
   if (!hasSupportedExtension) {

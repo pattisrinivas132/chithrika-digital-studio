@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { enquiryServiceOptions } from "@/data/services";
 import { validateEnquiry, type EnquiryErrors, type EnquiryInput } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
@@ -55,6 +55,21 @@ export function EnquiryForm({ whatsappUrl, defaultService }: EnquiryFormProps) {
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState<string>();
 
+  const [inboxStatus, setInboxStatus] = useState("");
+  const lastRequest = useRef({ details: "", id: "" });
+  async function sendCopy(input: EnquiryInput) {
+    const details = JSON.stringify(input);
+    if (lastRequest.current.details !== details) lastRequest.current = { details, id: crypto.randomUUID() };
+    setInboxStatus("Sending a copy to the studio…");
+    try {
+      const response = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...input, consent: true, id: lastRequest.current.id }) });
+      setInboxStatus(response.ok ? "A copy was sent to the studio inbox." : "The inbox copy could not be saved. You can still send your message in WhatsApp.");
+    } catch {
+      setInboxStatus("The inbox copy could not be saved. You can still send your message in WhatsApp.");
+    }
+  }
+
   const aria = (key: keyof EnquiryInput) => ({
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `${key}-error` : undefined,
@@ -75,6 +90,7 @@ export function EnquiryForm({ whatsappUrl, defaultService }: EnquiryFormProps) {
       website: read(data, "website"),
     };
 
+    setInboxStatus("");
     const found = validateEnquiry(input);
     setErrors(found);
     const firstInvalid = Object.keys(found)[0];
@@ -86,6 +102,8 @@ export function EnquiryForm({ whatsappUrl, defaultService }: EnquiryFormProps) {
 
     // Honeypot filled: silently stop and do not open an external destination.
     if (input.website.trim()) return;
+
+    if (data.get("consent") === "on") void sendCopy(input);
 
     const serviceLabel = enquiryServiceOptions.find((option) => option.value === input.service)?.label ?? input.service;
     const message = [
@@ -186,6 +204,12 @@ export function EnquiryForm({ whatsappUrl, defaultService }: EnquiryFormProps) {
       <Field id="message" label="Message" error={errors.message}>
         <textarea id="message" name="message" rows={5} required className={cn(inputClass, "resize-y")} {...aria("message")} />
       </Field>
+
+      <label className="flex items-start gap-3 text-sm leading-relaxed">
+        <input type="checkbox" name="consent" className="mt-1 size-4 shrink-0" />
+        Also send my details to the studio’s enquiry inbox so the team can follow up.
+      </label>
+      {inboxStatus && <p role="status" className="text-sm font-medium">{inboxStatus}</p>}
 
       {/* Honeypot: hidden from people and assistive tech, attractive to bots. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">

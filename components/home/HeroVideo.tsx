@@ -4,9 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cloudinaryVideoUrl } from "@/lib/cloudinary";
 
-const VIDEO_PATH = "/images/brand/video.mp4";
-const POSTER_PATH = "/images/home-refresh/home-wedding-ritual.webp";
-const videoSrc = cloudinaryVideoUrl(VIDEO_PATH);
 const VIDEO_LOAD_DELAY_MS = 450;
 
 function playVideo(video: HTMLVideoElement) {
@@ -19,7 +16,8 @@ function playVideo(video: HTMLVideoElement) {
   });
 }
 
-export function HeroVideo() {
+export function HeroVideo({ videoPath, posterPath }: { videoPath?: string; posterPath?: string }) {
+  const videoSrc = videoPath ? cloudinaryVideoUrl(videoPath) : undefined;
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [posterReady, setPosterReady] = useState(false);
@@ -36,7 +34,7 @@ export function HeroVideo() {
   }, []);
 
   useEffect(() => {
-    if (!posterReady || !motionAllowed || !("IntersectionObserver" in window)) return;
+    if (!videoSrc || (posterPath && !posterReady) || !motionAllowed || !("IntersectionObserver" in window)) return;
 
     const frame = frameRef.current;
     const video = videoRef.current;
@@ -80,15 +78,15 @@ export function HeroVideo() {
       if (loadTimeout !== undefined) window.clearTimeout(loadTimeout);
       video.pause();
     };
-  }, [motionAllowed, posterReady]);
+  }, [motionAllowed, posterPath, posterReady, videoSrc]);
 
   return (
     <div
       ref={frameRef}
       className="hero-film-frame relative isolate aspect-[4/3] w-full min-w-0 overflow-hidden rounded-[1.5rem] border border-ivory/20 bg-charcoal shadow-[0_28px_80px_rgba(0,0,0,0.3)] sm:aspect-[16/11] md:aspect-[16/10]"
     >
-      <Image
-        src={POSTER_PATH}
+      {posterPath && <Image
+        src={posterPath}
         alt=""
         fill
         sizes="(min-width: 1408px) 720px, (min-width: 1024px) 54vw, calc(100vw - 40px)"
@@ -97,8 +95,8 @@ export function HeroVideo() {
         onLoad={() => setPosterReady(true)}
         onError={() => setPosterReady(true)}
         className="object-cover"
-      />
-      <video
+      />}
+      {videoPath && <video
         ref={videoRef}
         aria-hidden="true"
         tabIndex={-1}
@@ -111,7 +109,7 @@ export function HeroVideo() {
         loop
         playsInline
         preload="none"
-      />
+      />}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-3 rounded-[1rem] border border-ivory/10"

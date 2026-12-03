@@ -1,11 +1,20 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "chithrika-digital-studio",
-  "main": ".open-next/worker.js",
-  "compatibility_date": "2026-11-28",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  }
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "chithrika-digital-studio",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-11-28",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "STUDIO_DB",
+			"database_name": "chithrika-studio-content",
+			"database_id": "c8dd36af-48f4-452a-8990-1df9ad4e2c32"
+		}
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	}
 }

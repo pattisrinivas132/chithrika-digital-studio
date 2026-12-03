@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export interface ServiceRowItem {
   title: string;
   summary: string;
-  image: string;
+  image?: string;
   imageAlt: string;
   href?: string;
 }
@@ -79,13 +79,13 @@ export function ServiceRows({ items, tone = "light", className }: ServiceRowsPro
                   palette.thumbnail,
                 )}
               >
-                <Image
+                {item.image && <Image
                   src={item.image}
                   alt={item.imageAlt}
                   fill
                   sizes="(min-width: 640px) 112px, 80px"
                   className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                />
+                />}
                 <span aria-hidden className="absolute inset-0 bg-charcoal/0 transition-colors group-hover:bg-charcoal/15 group-focus-visible:bg-charcoal/15" />
                 <span aria-hidden className="absolute bottom-1 right-1 grid size-5 place-items-center bg-charcoal/85 text-xs font-semibold text-ivory">
                   {expanded ? "-" : "i"}

@@ -2,15 +2,14 @@ import Link from "next/link";
 import { Wordmark } from "@/components/layout/Wordmark";
 import { Container } from "@/components/ui/Container";
 import { mainLinks } from "@/data/navigation";
-import { siteConfig } from "@/data/site";
+import type { SiteConfig } from "@/types/studio";
 import { isSafeWhatsAppUrl } from "@/lib/whatsapp";
 
 const headingClass = "text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-gold sm:tracking-[0.28em]";
 const linkClass = "inline-flex min-h-11 items-center text-[0.95rem] text-beige transition-colors hover:text-ivory";
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.region)}`;
-const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.region)}&output=embed`;
-
-export function Footer() {
+export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.region)}`;
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.region)}&output=embed`;
   const { contact, social } = siteConfig;
 
   return (

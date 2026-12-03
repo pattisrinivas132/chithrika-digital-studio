@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getStudio } from "@/lib/studio/store";
 import type { ImageTone } from "@/types/studio";
 import { cn } from "@/lib/utils";
 import { imageForLabel } from "@/data/editorial-images";
@@ -19,7 +20,7 @@ interface ImageSlotProps {
   hoverScale?: boolean;
 }
 
-export function ImageSlot({ alt, label, className, src, priority, sizes = "100vw", hoverScale = false }: ImageSlotProps) {
+export async function ImageSlot({ alt, label, className, src, priority, sizes = "100vw", hoverScale = false }: ImageSlotProps) {
   const editorialImage = imageForLabel(label);
   const weddingImage = weddingImageForLabel(label);
   const serviceImage = serviceImageForLabel(label);
@@ -29,15 +30,17 @@ export function ImageSlot({ alt, label, className, src, priority, sizes = "100vw
     throw new Error(`No editorial image is assigned to the image slot “${label}”.`);
   }
 
+  const photo = (await getStudio()).find(imageSrc);
+  if (!photo) return null;
+
   return (
     <div className={cn("group relative overflow-hidden bg-beige", className)}>
       <Image
-        src={imageSrc}
-        alt={src || weddingImage || serviceImage ? alt : editorialImage?.description ?? alt}
+        src={photo.src}
+        alt={photo.changed || photo.replaced ? photo.description : src || weddingImage || serviceImage ? alt : editorialImage?.description ?? alt}
         fill
         sizes={sizes}
         preload={priority}
-        unoptimized={Boolean(serviceImage?.src.startsWith("https://i.pinimg.com/") || weddingImage?.src.startsWith("https://i.pinimg.com/"))}
         className={cn(
           "object-cover saturate-[0.92]",
           hoverScale && "transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:transform-none",

@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { siteConfig } from "@/data/site";
 import { createWhatsAppUrl, isSafeWhatsAppUrl } from "@/lib/whatsapp";
 
-export function WhatsAppButton() {
+export function WhatsAppButton({ destination }: { destination?: string }) {
   const buttonRef = useRef<HTMLAnchorElement>(null);
-  const destination = siteConfig.contact.whatsappUrl;
   const hasSafeDestination = isSafeWhatsAppUrl(destination);
   const href = hasSafeDestination
     ? createWhatsAppUrl(

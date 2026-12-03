@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { ServicePhoto } from "@/data/service-page-photos";
 import { cn } from "@/lib/utils";
 
-export function InteractiveServicePhotoGallery({ photos }: { photos: ServicePhoto[] }) {
+export function InteractiveServicePhotoGallery({ photos }: { photos: Pick<ServicePhoto, "id" | "src" | "label" | "alt" | "objectPosition">[] }) {
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
 
   return (
@@ -30,7 +30,6 @@ export function InteractiveServicePhotoGallery({ photos }: { photos: ServicePhot
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  unoptimized={photo.src.startsWith("https://i.pinimg.com/")}
                   sizes="(min-width: 768px) 24vw, (min-width: 640px) 48vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transition-none"
                   style={{ objectPosition: photo.objectPosition }}

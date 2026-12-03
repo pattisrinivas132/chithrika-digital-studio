@@ -1,3 +1,5 @@
+import { getStudio } from "@/lib/studio/store";
+import { imageForLabel } from "@/data/editorial-images";
 import Link from "next/link";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { PointerPhoto } from "@/components/motion/PointerPhoto";
@@ -19,7 +21,8 @@ const showcaseImages: Record<string, string> = {
 
 const chapterOrder = ["pre-wedding", "engagement", "events", "maternity-family", "baby-newborn", "solo-portraits"];
 
-export function ServiceShowcase() {
+export async function ServiceShowcase() {
+  const studio = await getStudio();
   const chapters = chapterOrder
     .map((slug) => stories.find((story) => story.slug === slug))
     .filter((story) => story !== undefined);
@@ -44,7 +47,7 @@ export function ServiceShowcase() {
           {chapters.map((story, index) => (
             <li key={story.slug} className="min-w-0">
               <Link href={story.href} className="group block focus-visible:outline-offset-4">
-                <PointerPhoto className="home-photo-card group relative isolate aspect-[4/5]">
+                {studio.find(imageForLabel(showcaseImages[story.slug])?.src ?? "") && <PointerPhoto className="home-photo-card group relative isolate aspect-[4/5]">
                   <ImageReveal className="absolute inset-0 overflow-hidden bg-beige" quick delay={(index % 3) * 0.035}>
                     <ImageSlot
                       alt={story.imageAlt}
@@ -54,7 +57,7 @@ export function ServiceShowcase() {
                       className="h-full w-full"
                     />
                   </ImageReveal>
-                </PointerPhoto>
+                </PointerPhoto>}
                 <div className="home-category-copy mt-4 border-t pt-4 sm:mt-5">
                   <div className="flex items-center justify-between gap-4">
                     <Eyebrow>{story.eyebrow}</Eyebrow>

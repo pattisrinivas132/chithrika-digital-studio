@@ -1,3 +1,4 @@
+import { getStudio } from "@/lib/studio/store";
 import { Reveal } from "@/components/motion/RevealWrapper";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -6,21 +7,29 @@ import TumbleDeckShowcase, { type TumbleCard } from "@/components/ui/tumble-deck
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { weddingShowcasePhotos } from "@/data/wedding-page-images";
 
-const albumSpreads: JournalSpread[] = weddingShowcasePhotos.album.map(
-  ({ id, label, src, alt, objectPosition }) => ({
-    id,
-    label,
-    image: src,
-    alt,
-    imagePosition: objectPosition,
-  }),
-);
-
-const tumbleCards: TumbleCard[] = weddingShowcasePhotos.deck.map(
-  ({ src, alt, objectPosition }) => ({ src, alt, objectPosition }),
-);
-
-export function StudioServices() {
+export async function StudioServices() {
+  const studio = await getStudio();
+  const albumSpreads: JournalSpread[] = weddingShowcasePhotos.album.flatMap(photo => {
+    const media = studio.find(photo.src);
+    if (!media) return [];
+    return [{
+      id: photo.id,
+      label: media.changed || media.replaced ? media.title : photo.label,
+      image: media.src,
+      alt: media.changed || media.replaced ? media.description : photo.alt,
+      imagePosition: photo.objectPosition,
+    }];
+  });
+  const tumbleCards: TumbleCard[] = weddingShowcasePhotos.deck.flatMap(photo => {
+    const media = studio.find(photo.src);
+    if (!media) return [];
+    return [{
+      src: media.src,
+      alt: media.changed || media.replaced ? media.description : photo.alt,
+      objectPosition: photo.objectPosition,
+    }];
+  });
+  if (!albumSpreads.length && !tumbleCards.length) return null;
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-charcoal py-10 text-ivory sm:py-12 lg:py-14" data-surface="dark">
       <AmbientBackground variant="atelier" />
@@ -33,8 +42,8 @@ export function StudioServices() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-2 lg:gap-8">
-            <article className="min-w-0">
+          <div className={`grid gap-4 sm:gap-6 lg:gap-8 ${albumSpreads.length && tumbleCards.length ? "lg:grid-cols-2" : ""}`}>
+            {albumSpreads.length > 0 && <article className="min-w-0">
               <JournalSpreadCarousel
                 spreads={albumSpreads}
                 title="Wedding album"
@@ -44,9 +53,9 @@ export function StudioServices() {
                 height="clamp(30rem, 68svh, 44rem)"
                 autoPlay={3000}
               />
-            </article>
+            </article>}
 
-            <article className="min-w-0">
+            {tumbleCards.length > 0 && <article className="min-w-0">
               <TumbleDeckShowcase
                 cards={tumbleCards}
                 height="clamp(30rem, 68svh, 44rem)"
@@ -56,7 +65,7 @@ export function StudioServices() {
                 background="transparent"
                 ariaLabel="Indian wedding photo deck"
               />
-            </article>
+            </article>}
           </div>
 
         </Reveal>

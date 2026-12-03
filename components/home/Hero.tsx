@@ -1,9 +1,14 @@
+import { heroPosterPath, heroVideoPath } from "@/data/studio-media";
+import { getPageCopy, getStudio } from "@/lib/studio/store";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { HeroVideo } from "@/components/home/HeroVideo";
 
-export function Hero() {
+export async function Hero() {
+  const [copy, studio] = await Promise.all([getPageCopy("home"), getStudio()]);
+  const film = studio.find(heroVideoPath);
+  const poster = studio.find(heroPosterPath);
   return (
     <section
       data-surface="dark"
@@ -14,14 +19,8 @@ export function Hero() {
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold sm:text-xs">
             Photography &amp; films <span aria-hidden="true">·</span> Wanaparthy, Telangana
           </p>
-          <h1 className="mx-auto mt-5 max-w-[12ch] text-balance font-display text-[clamp(3rem,6.5vw,7.25rem)] font-normal leading-[0.92] tracking-[-0.025em] lg:mx-0">
-            Your story,
-            <br />
-            <span className="text-gold">beautifully remembered.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-beige sm:mt-6 sm:text-base lg:mx-0">
-            Weddings, families and milestones, captured with care.
-          </p>
+          <h1 className="mx-auto mt-5 max-w-[12ch] text-balance font-display text-[clamp(3rem,6.5vw,7.25rem)] font-normal leading-[0.92] tracking-[-0.025em] lg:mx-0">{copy.heading} <br /> <span className="text-gold">{copy.accent}</span></h1>
+          <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-beige sm:mt-6 sm:text-base lg:mx-0">{copy.intro}</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-8 lg:justify-start">
             <ButtonLink href="/services" variant="solid-light">
               Explore services
@@ -34,7 +33,7 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <HeroVideo />
+        {(film || poster) && <HeroVideo videoPath={film?.src} posterPath={poster?.src} />}
       </Container>
     </section>
   );

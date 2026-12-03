@@ -1,3 +1,4 @@
+import { getStudio } from "@/lib/studio/store";
 import { Reveal } from "@/components/motion/RevealWrapper";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -58,7 +59,17 @@ const weddingMoments: BentoGalleryItem[] = [
   },
 ];
 
-export function WeddingFeature() {
+export async function WeddingFeature() {
+  const studio = await getStudio();
+  const moments = weddingMoments.flatMap((moment) => {
+    const media = studio.find(moment.url);
+    if (!media) return [];
+    return [{
+      ...moment,
+      url: media.src,
+      ...(media.changed || media.replaced ? { title: media.title, desc: media.description, alt: media.description } : {}),
+    }];
+  });
   return (
     <section data-surface="dark" className="relative isolate overflow-hidden bg-charcoal py-16 text-ivory md:py-24 lg:py-32">
       <AmbientBackground variant="wedding" />
@@ -81,14 +92,14 @@ export function WeddingFeature() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.12} className="mt-14">
+        {moments.length > 0 && <Reveal delay={0.12} className="mt-14">
           <InteractiveBentoGallery
-            mediaItems={weddingMoments}
+            mediaItems={moments}
             title="The wedding journal"
             description="Photographs from the wedding story"
-            autoRotate
+            autoRotate={moments.length > 1}
           />
-        </Reveal>
+        </Reveal>}
       </Container>
     </section>
   );
